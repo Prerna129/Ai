@@ -1,0 +1,51 @@
+.trip-dashboard {
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #fff 0%, #fff8f0 100%);
+  border: 1px solid rgba(255, 153, 51, 0.25);
+}
+
+.trip-dashboard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.trip-dashboard-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.trip-dashboard h2 {
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.trip-quick-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trip-quick-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  background: white;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  border: 1px solid #e2e8f0;
+}
+
+.trip-quick-link:hover {
+  border-color: var(--saffron);
+  text-decoration: none;
+}

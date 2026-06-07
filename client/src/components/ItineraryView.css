@@ -1,0 +1,107 @@
+.itinerary {
+  margin-top: 1.5rem;
+}
+
+.itinerary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.itinerary-header h2 {
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.itinerary-header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.itinerary-badge {
+  background: linear-gradient(135deg, var(--saffron), var(--coral));
+  color: white;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.itinerary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.itinerary-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.itinerary-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: var(--navy);
+}
+
+.itinerary-wide {
+  grid-column: 1 / -1;
+}
+
+.itinerary-main {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.itinerary-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.itinerary-small {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.itinerary-card a {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.budget-bars {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.attraction-list {
+  margin: 0.5rem 0 0.75rem 1.1rem;
+  color: var(--text);
+}
+
+.itinerary-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.itinerary-actions .btn {
+  text-decoration: none;
+  display: inline-block;
+}

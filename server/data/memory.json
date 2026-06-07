@@ -1,0 +1,230 @@
+{
+  "users": [
+    {
+      "_id": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
+      "name": "Rahul",
+      "destination": "Jaipur",
+      "totalBudget": 25000,
+      "createdAt": "2026-06-05T12:39:35.300Z",
+      "updatedAt": "2026-06-05T12:39:35.300Z"
+    },
+    {
+      "_id": "de20527f-64b3-4215-9673-158a0bcd32f2",
+      "name": "Ayush Raj",
+      "destination": "Patna",
+      "totalBudget": 10000,
+      "createdAt": "2026-06-05T16:48:45.389Z",
+      "updatedAt": "2026-06-05T16:48:45.389Z"
+    },
+    {
+      "_id": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
+      "name": "Ayush Raj",
+      "destination": "Patna",
+      "totalBudget": 10000,
+      "createdAt": "2026-06-05T17:00:33.918Z",
+      "updatedAt": "2026-06-05T17:00:33.918Z"
+    },
+    {
+      "_id": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "name": "Ayush Raj",
+      "destination": "New Delhi",
+      "totalBudget": 25000,
+      "createdAt": "2026-06-05T17:01:12.933Z",
+      "updatedAt": "2026-06-05T17:01:12.933Z"
+    }
+  ],
+  "journal": [],
+  "budgets": [
+    {
+      "_id": "6d523951-a6c4-44ed-ab5c-600bd5fb6edb",
+      "expenses": [
+        {
+          "amount": 500,
+          "category": "food",
+          "note": "",
+          "date": "2026-06-05T16:51:14.208Z"
+        }
+      ],
+      "alertThreshold": 0.9,
+      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
+      "tripName": "Patna",
+      "totalBudget": 10000,
+      "dailyBudget": 1428,
+      "createdAt": "2026-06-05T16:51:02.861Z",
+      "updatedAt": "2026-06-05T16:51:14.208Z"
+    },
+    {
+      "_id": "013120ed-117b-4575-a1d4-2a538ca12717",
+      "expenses": [
+        {
+          "amount": 5000,
+          "category": "food",
+          "note": "",
+          "date": "2026-06-06T08:02:48.720Z"
+        },
+        {
+          "amount": 10000,
+          "category": "shopping",
+          "note": "",
+          "date": "2026-06-06T08:02:59.591Z"
+        },
+        {
+          "amount": 5000,
+          "category": "activities",
+          "note": "",
+          "date": "2026-06-06T08:03:09.353Z"
+        },
+        {
+          "amount": 6000,
+          "category": "transport",
+          "note": "",
+          "date": "2026-06-06T08:03:15.892Z"
+        }
+      ],
+      "alertThreshold": 0.9,
+      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "tripName": "New Delhi",
+      "totalBudget": 25000,
+      "dailyBudget": 3571,
+      "createdAt": "2026-06-06T08:02:38.043Z",
+      "updatedAt": "2026-06-06T08:03:15.892Z"
+    }
+  ],
+  "notifications": [
+    {
+      "_id": "b874e5db-691c-4cbb-96d5-6a8b42473f71",
+      "read": false,
+      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "title": "Budget check",
+      "message": "Daily budget ~₹3571",
+      "type": "budget",
+      "scheduledAt": "2026-06-06T17:01:13.514Z",
+      "createdAt": "2026-06-05T17:01:13.514Z"
+    },
+    {
+      "_id": "61f0638d-c9d2-4785-bfc2-36c12fe3962c",
+      "read": false,
+      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "title": "Pack for weather",
+      "message": "Review weather tips before packing.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-08T17:01:13.512Z",
+      "createdAt": "2026-06-05T17:01:13.512Z"
+    },
+    {
+      "_id": "7c868e87-0e67-4ba6-bac9-227d50af1a4d",
+      "read": false,
+      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "title": "Book transport",
+      "message": "Check IRCTC/redBus for best fares.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-12T17:01:13.509Z",
+      "createdAt": "2026-06-05T17:01:13.510Z"
+    },
+    {
+      "_id": "6168189f-cb0b-4047-bdae-26ec769666c0",
+      "read": false,
+      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "title": "Trip planned!",
+      "message": "Your New Delhi itinerary is ready.",
+      "type": "trip",
+      "createdAt": "2026-06-05T17:01:13.506Z"
+    },
+    {
+      "_id": "9413464b-c6ca-49a4-b1fd-bd5f910890b0",
+      "read": false,
+      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
+      "title": "Budget check",
+      "message": "Daily budget ~₹1429",
+      "type": "budget",
+      "scheduledAt": "2026-06-06T17:00:34.469Z",
+      "createdAt": "2026-06-05T17:00:34.469Z"
+    },
+    {
+      "_id": "8c9ab658-310c-4a34-b933-8c88481a6a0e",
+      "read": false,
+      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
+      "title": "Pack for weather",
+      "message": "Review weather tips before packing.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-08T17:00:34.466Z",
+      "createdAt": "2026-06-05T17:00:34.466Z"
+    },
+    {
+      "_id": "bcb4861d-2847-47c8-b8e1-006adf3bddc4",
+      "read": false,
+      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
+      "title": "Book transport",
+      "message": "Check IRCTC/redBus for best fares.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-12T17:00:34.464Z",
+      "createdAt": "2026-06-05T17:00:34.464Z"
+    },
+    {
+      "_id": "cfe37685-0897-4021-9e63-0a047105ab28",
+      "read": false,
+      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
+      "title": "Trip planned!",
+      "message": "Your Patna itinerary is ready.",
+      "type": "trip",
+      "createdAt": "2026-06-05T17:00:34.462Z"
+    },
+    {
+      "_id": "99d6fcc6-4506-4a23-a05f-ec90679562a0",
+      "read": false,
+      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
+      "title": "Budget check",
+      "message": "Daily budget: ₹1,429",
+      "type": "budget",
+      "createdAt": "2026-06-05T16:48:45.520Z"
+    },
+    {
+      "_id": "69040d53-770d-4929-bbbf-7c33d1184bb3",
+      "read": false,
+      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
+      "title": "Pack checklist",
+      "message": "Review weather tips and book transport.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-07T16:48:45.515Z",
+      "createdAt": "2026-06-05T16:48:45.517Z"
+    },
+    {
+      "_id": "22afeb32-69d2-4ddc-b1f2-dc848196eb18",
+      "read": false,
+      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
+      "title": "Trip planned!",
+      "message": "Your itinerary for Patna is ready.",
+      "type": "trip",
+      "createdAt": "2026-06-05T16:48:45.515Z"
+    },
+    {
+      "_id": "487c228d-5a0a-42d3-a9a1-3037546e4ce6",
+      "read": false,
+      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
+      "title": "Budget check",
+      "message": "Daily budget: ₹3,571",
+      "type": "budget",
+      "createdAt": "2026-06-05T12:39:35.365Z"
+    },
+    {
+      "_id": "36658ffc-81de-4375-ab8b-b2ab2e9a2ddd",
+      "read": false,
+      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
+      "title": "Pack checklist",
+      "message": "Review weather tips and book transport.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-07T12:39:35.364Z",
+      "createdAt": "2026-06-05T12:39:35.365Z"
+    },
+    {
+      "_id": "f0a16a5f-2384-4de3-be29-109d58a3011d",
+      "read": false,
+      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
+      "title": "Trip planned!",
+      "message": "Your itinerary for Jaipur is ready.",
+      "type": "trip",
+      "createdAt": "2026-06-05T12:39:35.364Z"
+    }
+  ],
+  "matches": []
+}

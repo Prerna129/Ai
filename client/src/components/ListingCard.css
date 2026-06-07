@@ -1,0 +1,15 @@
+.listing-card {
+  margin-bottom: 0.75rem;
+}
+
+.listing-card h3 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+
+.listing-line {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.15rem 0;
+}

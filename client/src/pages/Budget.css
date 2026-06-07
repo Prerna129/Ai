@@ -1,0 +1,44 @@
+.budget-card h3 {
+  margin-bottom: 0.75rem;
+}
+
+.budget-progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.budget-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.budget-expense-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.budget-expense-form input {
+  flex: 1;
+  min-width: 100px;
+}
+
+.budget-expense-form select {
+  width: auto;
+}
+
+.expense-list {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-left: 1.1rem;
+}
+
+.budget-card {
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "bharat-yatra",
+  "version": "0.1.0",
+  "private": true,
+  "description": "India-focused multi-agent travel planner",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently -n server,client,ai -c blue,green,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"cd ai-service && python -m uvicorn main:app --reload --port 8000\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev:ai": "cd ai-service && python -m uvicorn main:app --reload --port 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
