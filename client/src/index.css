@@ -20,7 +20,11 @@
 
 body {
   font-family: 'Outfit', system-ui, sans-serif;
-  background: linear-gradient(160deg, var(--cream) 0%, var(--sand) 50%, #e8f4f2 100%);
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.05) 0%, rgba(13, 148, 136, 0.05) 50%, rgba(19, 136, 8, 0.05) 100%),
+              url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
   line-height: 1.5;

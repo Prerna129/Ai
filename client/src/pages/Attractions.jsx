@@ -41,6 +41,9 @@ export default function Attractions() {
             a.entryFee != null ? `Entry ${priceLine(a.entryFee)}` : null,
             a.bestTime && `Best time: ${a.bestTime}`,
             a.duration && `Duration: ${a.duration}`,
+            a.area && `Area: ${a.area}`,
+            a.famousFor && `Famous for: ${a.famousFor}`,
+            a.description && a.description,
           ].filter(Boolean)}
         />
       ))}

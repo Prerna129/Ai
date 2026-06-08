@@ -11,48 +11,55 @@ import {
 
 const withSource = (data, source) => ({ ...data, source });
 
-export async function planTrip({ name, destination, totalBudget, from }) {
+export async function planTrip({ name, destination, totalBudget, from, startDate, endDate }) {
   const budget = Number(totalBudget);
   const schema = {
     traveler: name,
     destination,
     totalBudget: budget,
+    startDate,
+    endDate,
     summary: 'string',
     itinerary: {
       transport: { mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string' },
       transportOptions: [],
       stay: { type: 'hostel|hotel|homestay', name: 'string', pricePerNight: 0, rating: 0 },
       stayOptions: [],
-      attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0 }],
+      attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, description: 'string', area: 'string' }],
       weather: { bestMonths: [], avoidMonths: [], avgTempC: { min: 0, max: 0 }, summary: 'string' },
       budget_split: { transport: 0, stay: 0, food: 0, activities: 0, buffer: 0 },
       daily_budget: 0,
-      dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0 }],
+      dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, photoUrl: 'string', reviews: ['string'] }],
       guides: [{ name: 'string', phone: 'string', languages: [], rating: 0, pricePerDay: 0 }],
       trip_tips: ['string'],
     },
   };
 
-  const prompt = `Create a complete 7-day India trip plan.
+  const tripDuration = startDate && endDate ? Math.ceil((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)) : 7;
+  const prompt = `Create a complete ${tripDuration}-day India trip plan.
 Traveler: ${name}
 From: ${from}
 Destination: ${destination} (India)
+Trip dates: ${startDate || 'flexible'} to ${endDate || 'flexible'}
 Total budget: ₹${budget} INR
-Include cheapest transport, affordable stays, top attractions, weather advice, budget split, 3 dining spots, 2 local guide profiles (use sample Indian phone format +91-9XXXXXXXXX), and 5 packing/trip tips.`;
+Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots with photos and reviews, 2 local guide profiles (use sample Indian phone format +91-9XXXXXXXXX), and 5 packing/trip tips.`;
 
   const data = await generateJSON(prompt, schema);
   if (data?.itinerary) return withSource(data, 'gemini');
 
-  return withSource(buildMockPlan(name, destination, budget, from), 'mock');
+  return withSource(buildMockPlan(name, destination, budget, from, startDate, endDate), 'mock');
 }
 
-function buildMockPlan(name, destination, budget, from) {
+function buildMockPlan(name, destination, budget, from, startDate, endDate) {
   const transportOptions = mockTransport(destination, budget);
   const stayOptions = mockStays(destination, budget);
+  const tripDuration = startDate && endDate ? Math.ceil((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)) : 7;
   return {
     traveler: name,
     destination,
     totalBudget: budget,
+    startDate,
+    endDate,
     summary: `${name}, your ${destination} trip fits within ₹${budget.toLocaleString('en-IN')}`,
     itinerary: {
       transport: transportOptions[0],
@@ -68,7 +75,7 @@ function buildMockPlan(name, destination, budget, from) {
         activities: Math.round(budget * 0.12),
         buffer: Math.round(budget * 0.08),
       },
-      daily_budget: Math.round(budget / 7),
+      daily_budget: Math.round(budget / tripDuration),
       dining: mockDining(destination),
       guides: mockGuides(destination),
       trip_tips: ['Book trains on IRCTC early', 'Carry valid ID', 'Respect local customs'],
@@ -76,25 +83,26 @@ function buildMockPlan(name, destination, budget, from) {
   };
 }
 
-export async function searchTransport({ from, to, budget, mode }) {
+export async function searchTransport({ from, to, budget, mode, startDate, endDate }) {
   const schema = {
-    options: [{ mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', tip: 'string' }],
+    options: [{ mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', departureTime: 'string', arrivalTime: 'string', tip: 'string' }],
   };
-  const prompt = `List 4 cheapest ways to travel in India from ${from} to ${to}, total budget ₹${budget}. Include trains (IRCTC), buses (redBus), and flights if affordable.${mode ? ` Prefer mode: ${mode}.` : ''}`;
+  const dateRange = startDate && endDate ? ` between ${startDate} and ${endDate}` : '';
+  const prompt = `List 8 cheapest ways to travel in India from ${from} to ${to}${dateRange}, total budget ₹${budget}. Include ALL available trains (IRCTC), buses (redBus), and flights if affordable. Show departure and arrival times.${mode ? ` Prefer mode: ${mode}.` : ''}`;
   const data = await generateJSON(prompt, schema);
   if (data?.options?.length) {
     let options = data.options;
     if (mode) options = options.filter((o) => o.mode === mode);
-    return withSource({ from, to, budget, options }, 'gemini');
+    return withSource({ from, to, budget, startDate, endDate, options }, 'gemini');
   }
   let options = mockTransport(to, Number(budget));
   if (mode) options = options.filter((r) => r.mode === mode);
-  return withSource({ from, to, budget, options }, 'mock');
+  return withSource({ from, to, budget, startDate, endDate, options }, 'mock');
 }
 
 export async function searchStays({ destination, budget, type }) {
-  const schema = { stays: [{ type: 'hostel|hotel|homestay|airbnb', name: 'string', pricePerNight: 0, rating: 0, area: 'string' }] };
-  const prompt = `List 5 budget stays in ${destination}, India within ₹${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include hostels (Zostel-style), hotels, homestays.`;
+  const schema = { stays: [{ type: 'hostel|hotel|homestay|airbnb', name: 'string', pricePerNight: 0, rating: 0, area: 'string', amenities: ['string'], photoUrl: 'string' }] };
+  const prompt = `List 10 budget stays in ${destination}, India within ₹${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include ALL available hostels (Zostel-style), hotels, homestays, and Airbnbs. Show amenities and photos.`;
   const data = await generateJSON(prompt, schema);
   if (data?.stays?.length) {
     let stays = data.stays;
@@ -107,8 +115,8 @@ export async function searchStays({ destination, budget, type }) {
 }
 
 export async function getAttractions(destination) {
-  const schema = { attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, bestTime: 'string', duration: 'string' }] };
-  const prompt = `List 8 top tourist attractions in ${destination}, India with entry fees in INR.`;
+  const schema = { attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, bestTime: 'string', duration: 'string', description: 'string', area: 'string', photoUrl: 'string', famousFor: 'string' }] };
+  const prompt = `List 15 ALL famous tourist attractions in ${destination}, India and its surrounding areas/states. Include historical sites, natural landmarks, religious places, markets, and cultural spots. Show entry fees, best time to visit, duration, detailed description, area/location, photos, and what each place is famous for.`;
   const data = await generateJSON(prompt, schema);
   if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, 'gemini');
   return withSource({ destination, attractions: mockAttractions(destination) }, 'mock');
@@ -142,8 +150,8 @@ export async function getWeather(destination) {
 }
 
 export async function getDining(destination, type) {
-  const schema = { places: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, mustTry: 'string', priceRange: 'string' }] };
-  const prompt = `Famous cafes, restaurants, and shopping markets in ${destination}, India.${type ? ` Filter type: ${type}.` : ''} List 6 places.`;
+  const schema = { places: [{ name: 'string', cuisine: 'string', rating: 0, mustTry: 'string', priceRange: 'string', photoUrl: 'string', reviews: ['string'], location: 'string', type: 'cafe|restaurant|shopping' }] };
+  const prompt = `List 15 ALL famous cafes, restaurants, and shopping markets in ${destination}, India. Show ALL together without categorization. Include cuisine, ratings, must-try dishes, price range, photos, customer reviews, and exact location. Do not separate by type - show everything together.`;
   const data = await generateJSON(prompt, schema);
   if (data?.places?.length) {
     let places = data.places;

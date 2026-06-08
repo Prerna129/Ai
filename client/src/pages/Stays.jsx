@@ -11,20 +11,39 @@ export default function Stays() {
   const { trip } = useTrip();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [budgetInput, setBudgetInput] = useState(trip?.totalBudget || 10000);
 
-  useEffect(() => {
-    if (!trip?.destination) {
-      setLoading(false);
-      return;
-    }
+  const handleSearch = () => {
+    if (!trip?.destination) return;
+    setLoading(true);
     api
-      .searchStays({ destination: trip.destination, budget: trip.totalBudget || 10000 })
+      .searchStays({ destination: trip.destination, budget: Number(budgetInput) })
       .then(setData)
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    handleSearch();
   }, [trip]);
 
   return (
     <PageShell title="Stays" subtitle="Budget hostels, hotels & homestays via Gemini." needsTrip>
+      <div className="card" style={{ marginBottom: '1rem', padding: '1rem' }}>
+        <div className="form-group">
+          <label>Your budget (₹)</label>
+          <input
+            type="number"
+            min="1000"
+            step="500"
+            value={budgetInput}
+            onChange={(e) => setBudgetInput(e.target.value)}
+            placeholder="Enter your budget"
+          />
+        </div>
+        <button className="btn btn-primary" onClick={handleSearch} disabled={loading}>
+          {loading ? 'Searching…' : 'Search Stays'}
+        </button>
+      </div>
       {data && (
         <p style={{ marginBottom: '1rem' }}>
           <SourceBadge source={data.source} />
@@ -36,7 +55,7 @@ export default function Stays() {
           key={s.name}
           badge={s.type}
           title={s.name}
-          lines={[priceLine(s.pricePerNight, '/night'), `Rating ${s.rating} ★`, s.area].filter(Boolean)}
+          lines={[priceLine(s.pricePerNight, '/night'), `Rating ${s.rating} ★`, s.area, s.amenities?.join(', ')].filter(Boolean)}
         />
       ))}
     </PageShell>

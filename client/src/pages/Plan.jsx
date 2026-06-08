@@ -13,6 +13,8 @@ export default function Plan() {
     destination: trip?.destination || '',
     totalBudget: trip?.totalBudget || '',
     from: trip?.from || 'New Delhi',
+    startDate: trip?.startDate || '',
+    endDate: trip?.endDate || '',
   });
   const [plan, setPlan] = useState(() => {
     try {
@@ -33,6 +35,8 @@ export default function Plan() {
       destination: form.destination,
       totalBudget: Number(form.totalBudget),
       from: form.from,
+      startDate: form.startDate,
+      endDate: form.endDate,
     };
 
     try {
@@ -106,6 +110,24 @@ export default function Plan() {
             value={form.from}
             onChange={(e) => setForm({ ...form, from: e.target.value })}
             placeholder="New Delhi"
+          />
+        </div>
+        <div className="form-group">
+          <label>Trip start date</label>
+          <input
+            type="date"
+            value={form.startDate}
+            onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+            required
+          />
+        </div>
+        <div className="form-group">
+          <label>Trip end date</label>
+          <input
+            type="date"
+            value={form.endDate}
+            onChange={(e) => setForm({ ...form, endDate: e.target.value })}
+            required
           />
         </div>
         {notice && <div className={notice.type === 'success' ? 'success' : 'alert'}>{notice.text}</div>}
