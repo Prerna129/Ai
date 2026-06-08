@@ -6,13 +6,13 @@ const router = Router();
 
 router.post('/', async (req, res, next) => {
   try {
-    const { name, destination, totalBudget, from = 'New Delhi', userId } = req.body;
+    const { name, destination, totalBudget, from = 'New Delhi', userId, startDate, endDate } = req.body;
     if (!name || !destination || !totalBudget) {
       return res.status(400).json({ error: 'name, destination, and totalBudget are required' });
     }
 
     const budget = Number(totalBudget);
-    const plan = await travelAI.planTrip({ name, destination, totalBudget: budget, from });
+    const plan = await travelAI.planTrip({ name, destination, totalBudget: budget, from, startDate, endDate });
 
     if (userId) {
       const reminders = await travelAI.generateTripReminders({ destination, budget, name });

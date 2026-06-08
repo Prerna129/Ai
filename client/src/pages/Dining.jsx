@@ -34,13 +34,14 @@ export default function Dining() {
       {data?.places?.map((p) => (
         <ListingCard
           key={p.name}
-          badge={p.type}
           title={p.name}
           lines={[
-            p.cuisine || 'Shopping',
+            p.cuisine || 'Food & Shopping',
             `⭐ ${p.rating}`,
             p.mustTry && `Must try: ${p.mustTry}`,
             p.priceRange && p.priceRange,
+            p.location && `📍 ${p.location}`,
+            p.reviews && p.reviews.length > 0 && `Reviews: ${p.reviews.slice(0, 2).join('; ')}`,
           ].filter(Boolean)}
         />
       ))}

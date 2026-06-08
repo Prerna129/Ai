@@ -18,7 +18,13 @@ export default function Transport() {
       return;
     }
     api
-      .searchTransport({ to: trip.destination, budget: trip.totalBudget || 10000, from: trip.from || 'New Delhi' })
+      .searchTransport({ 
+        to: trip.destination, 
+        budget: trip.totalBudget || 10000, 
+        from: trip.from || 'New Delhi',
+        startDate: trip.startDate,
+        endDate: trip.endDate
+      })
       .then(setData)
       .catch(() => setData(null))
       .finally(() => setLoading(false));
@@ -38,7 +44,14 @@ export default function Transport() {
             key={`${o.mode}-${o.name}`}
             badge={o.mode}
             title={o.name}
-            lines={[`${o.from} → ${o.to}`, `${o.duration} · ${o.provider}`, priceLine(o.price), o.tip].filter(Boolean)}
+            lines={[
+              `${o.from} → ${o.to}`, 
+              `${o.duration} · ${o.provider}`,
+              o.departureTime && `Departure: ${o.departureTime}`,
+              o.arrivalTime && `Arrival: ${o.arrivalTime}`,
+              priceLine(o.price), 
+              o.tip
+            ].filter(Boolean)}
           />
         ))}
     </PageShell>
