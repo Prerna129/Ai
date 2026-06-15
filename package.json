@@ -5,10 +5,11 @@
   "description": "India-focused multi-agent travel planner",
   "scripts": {
     "install:all": "npm install && cd server && npm install && cd ../client && npm install",
-    "dev": "concurrently -n server,client,ai -c blue,green,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"cd ai-service && python -m uvicorn main:app --reload --port 8000\"",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:full": "concurrently -n server,client,ai -c blue,green,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"npm run dev:ai\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
-    "dev:ai": "cd ai-service && python -m uvicorn main:app --reload --port 8000"
+    "dev:ai": "cd ai-service && py -3 -m uvicorn main:app --reload --port 8000"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

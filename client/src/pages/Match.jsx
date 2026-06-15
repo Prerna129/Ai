@@ -23,6 +23,7 @@ export default function Match() {
 
   const join = async (e) => {
     e.preventDefault();
+    if (!trip?.userId) return;
     await api.createMatch({ ...form, userId: trip?.userId, status: 'open' });
     const list = await api.searchMatches(form.destination);
     setMatches(list);
@@ -32,6 +33,7 @@ export default function Match() {
 
   return (
     <PageShell title="Solo Traveler Matching" subtitle="Find buddies + Gemini safety & icebreaker tips.">
+      {!trip?.userId && <div className="alert">Complete Plan Trip first to list yourself for matching.</div>}
       {advice && (
         <div className="card" style={{ marginBottom: '1.5rem' }}>
           <h3>
@@ -65,7 +67,7 @@ export default function Match() {
           <label>Bio</label>
           <textarea value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} rows={2} />
         </div>
-        <button type="submit" className="btn btn-primary">List me for matching</button>
+        <button type="submit" className="btn btn-primary" disabled={!trip?.userId}>List me for matching</button>
       </form>
 
       {matches.length === 0 ? (

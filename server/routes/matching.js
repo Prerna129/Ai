@@ -1,11 +1,13 @@
 import { Router } from 'express';
 import * as storage from '../services/storage.js';
 import * as travelAI from '../services/travelAI.js';
+import { requireFields } from '../utils/request.js';
 
 const router = Router();
 
 router.post('/', async (req, res, next) => {
   try {
+    requireFields(req.body, ['userId', 'name', 'destination']);
     const match = await storage.createMatch(req.body);
     res.status(201).json(match);
   } catch (err) {

@@ -3,14 +3,21 @@ import * as storage from '../services/storage.js';
 import { memoryStore } from '../store/memoryStore.js';
 import User from '../models/User.js';
 import { isDbReady } from '../config/db.js';
+import { numberParam, requireFields } from '../utils/request.js';
 
 const router = Router();
 
 router.post('/', async (req, res, next) => {
   try {
+    requireFields(req.body, ['name', 'destination', 'totalBudget']);
     const { name, email, destination, stateOrUT, totalBudget } = req.body;
-    if (!name) return res.status(400).json({ error: 'Name is required' });
-    const user = await storage.createUser({ name, email, destination, stateOrUT, totalBudget });
+    const user = await storage.createUser({
+      name,
+      email,
+      destination,
+      stateOrUT,
+      totalBudget: numberParam(totalBudget, 'totalBudget'),
+    });
     res.status(201).json({ ...user, storage: storage.storageMode() });
   } catch (err) {
     next(err);

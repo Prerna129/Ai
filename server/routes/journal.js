@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as storage from '../services/storage.js';
 import * as travelAI from '../services/travelAI.js';
+import { requireFields } from '../utils/request.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const storage_multer = multer.diskStorage({
@@ -16,8 +17,8 @@ const router = Router();
 
 router.post('/enhance', async (req, res, next) => {
   try {
+    requireFields(req.body, ['content']);
     const { title, content, destination } = req.body;
-    if (!content) return res.status(400).json({ error: 'content required' });
     const result = await travelAI.enhanceJournal({ title, content, destination });
     res.json(result);
   } catch (err) {
@@ -36,6 +37,7 @@ router.get('/:userId', async (req, res, next) => {
 
 router.post('/', upload.array('photos', 5), async (req, res, next) => {
   try {
+    requireFields(req.body, ['userId', 'title', 'content', 'destination']);
     const photos = req.files?.map((f) => `/uploads/${f.filename}`) || [];
     const entry = await storage.createJournal({ ...req.body, photos });
     res.status(201).json(entry);

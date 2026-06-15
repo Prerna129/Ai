@@ -1,18 +1,112 @@
-import { generateJSON, generateText, isGeminiConfigured } from './gemini.js';
+import { generateJSON, isGeminiConfigured } from './gemini.js';
 import {
-  mockTransport,
-  mockStays,
-  mockAttractions,
-  mockWeather,
-  mockDining,
-  mockGuides,
-  mockSchedules,
-} from '../data/mockData.js';
+  generateJSON as generateJSONDeepSeek,
+  isDeepSeekConfigured,
+} from './deepseek.js';
+import {
+  generateJSON as generateJSONOpenRouter,
+  isOpenRouterConfigured,
+} from './openrouter.js';
+import {
+  getAgentPlan,
+  getRecommendations as getAgentRecommendations,
+} from './aiClient.js';
 
 const withSource = (data, source) => ({ ...data, source });
+const unavailable = (data) => withSource(data, 'unavailable');
+
+function tripDays(startDate, endDate) {
+  if (!startDate || !endDate) return 7;
+  const days = Math.ceil((new Date(endDate) - new Date(startDate)) / 86400000);
+  return Number.isFinite(days) && days > 0 ? days : 7;
+}
+
+async function generateFeature(prompt, schema) {
+  let data = await generateJSONDeepSeek(prompt, schema);
+  if (data) return withSource(data, 'deepseek');
+
+  data = await generateJSON(prompt, schema);
+  if (data) return withSource(data, 'gemini');
+
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data) return withSource(data, 'openrouter');
+  }
+
+  return null;
+}
+
+function normalizeAgentPlan(plan, context) {
+  if (!plan?.itinerary) return null;
+
+  const {
+    name,
+    destination,
+    totalBudget,
+    from,
+    startDate,
+    endDate,
+  } = context;
+  const itinerary = plan.itinerary;
+
+  return {
+    traveler: plan.traveler || name,
+    destination: plan.destination || destination,
+    totalBudget: plan.totalBudget ?? plan.total_budget ?? totalBudget,
+    startDate,
+    endDate,
+    from,
+    summary: plan.summary || `Trip plan for ${destination}`,
+    itinerary: {
+      transport: itinerary.transport || null,
+      transportOptions: itinerary.transportOptions || plan.agents?.transport?.all_options || [],
+      stay: itinerary.stay || itinerary.stays || null,
+      stayOptions: itinerary.stayOptions || plan.agents?.stays?.stays || [],
+      attractions: itinerary.attractions || [],
+      weather: itinerary.weather || null,
+      budget_split: itinerary.budget_split || {},
+      daily_budget: itinerary.daily_budget || Math.round(Number(totalBudget) / tripDays(startDate, endDate)),
+      dining: itinerary.dining || [],
+      guides: itinerary.guides || [],
+      trip_tips: itinerary.trip_tips || [],
+    },
+  };
+}
+
+function unavailablePlan({ name, destination, totalBudget, from, startDate, endDate }) {
+  const budget = Number(totalBudget);
+  return unavailable({
+    traveler: name,
+    destination,
+    totalBudget: budget,
+    startDate,
+    endDate,
+    from,
+    summary: 'Trip planning is unavailable because no AI provider or agent service is configured.',
+    itinerary: {
+      transport: null,
+      transportOptions: [],
+      stay: null,
+      stayOptions: [],
+      attractions: [],
+      weather: null,
+      budget_split: {},
+      daily_budget: Math.round(budget / tripDays(startDate, endDate)),
+      dining: [],
+      guides: [],
+      trip_tips: [],
+    },
+  });
+}
 
 export async function planTrip({ name, destination, totalBudget, from, startDate, endDate }) {
   const budget = Number(totalBudget);
+  const context = { name, destination, totalBudget: budget, from, startDate, endDate };
+
+  const agentPlan = await getAgentPlan(context);
+  const normalizedAgentPlan = normalizeAgentPlan(agentPlan, context);
+  if (normalizedAgentPlan) return withSource(normalizedAgentPlan, 'ai-service');
+
   const schema = {
     traveler: name,
     destination,
@@ -30,57 +124,23 @@ export async function planTrip({ name, destination, totalBudget, from, startDate
       budget_split: { transport: 0, stay: 0, food: 0, activities: 0, buffer: 0 },
       daily_budget: 0,
       dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, photoUrl: 'string', reviews: ['string'] }],
-      guides: [{ name: 'string', phone: 'string', languages: [], rating: 0, pricePerDay: 0 }],
+      guides: [{ name: 'string', languages: [], rating: 0, pricePerDay: 0, specialty: 'string', verification: 'string' }],
       trip_tips: ['string'],
     },
   };
 
-  const tripDuration = startDate && endDate ? Math.ceil((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)) : 7;
-  const prompt = `Create a complete ${tripDuration}-day India trip plan.
+  const prompt = `Create a complete ${tripDays(startDate, endDate)}-day India trip plan.
 Traveler: ${name}
 From: ${from}
 Destination: ${destination} (India)
 Trip dates: ${startDate || 'flexible'} to ${endDate || 'flexible'}
-Total budget: ₹${budget} INR
-Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots with photos and reviews, 2 local guide profiles (use sample Indian phone format +91-9XXXXXXXXX), and 5 packing/trip tips.`;
+Total budget: INR ${budget}
+Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots, guide-finding guidance without invented phone numbers, and 5 packing/trip tips.`;
 
-  const data = await generateJSON(prompt, schema);
-  if (data?.itinerary) return withSource(data, 'gemini');
+  const data = await generateFeature(prompt, schema);
+  if (data?.itinerary) return data;
 
-  return withSource(buildMockPlan(name, destination, budget, from, startDate, endDate), 'mock');
-}
-
-function buildMockPlan(name, destination, budget, from, startDate, endDate) {
-  const transportOptions = mockTransport(destination, budget);
-  const stayOptions = mockStays(destination, budget);
-  const tripDuration = startDate && endDate ? Math.ceil((new Date(endDate) - new Date(startDate)) / (1000 * 60 * 60 * 24)) : 7;
-  return {
-    traveler: name,
-    destination,
-    totalBudget: budget,
-    startDate,
-    endDate,
-    summary: `${name}, your ${destination} trip fits within ₹${budget.toLocaleString('en-IN')}`,
-    itinerary: {
-      transport: transportOptions[0],
-      transportOptions,
-      stay: stayOptions[0],
-      stayOptions,
-      attractions: mockAttractions(destination),
-      weather: mockWeather(destination),
-      budget_split: {
-        transport: Math.round(budget * 0.25),
-        stay: Math.round(budget * 0.35),
-        food: Math.round(budget * 0.2),
-        activities: Math.round(budget * 0.12),
-        buffer: Math.round(budget * 0.08),
-      },
-      daily_budget: Math.round(budget / tripDuration),
-      dining: mockDining(destination),
-      guides: mockGuides(destination),
-      trip_tips: ['Book trains on IRCTC early', 'Carry valid ID', 'Respect local customs'],
-    },
-  };
+  return unavailablePlan(context);
 }
 
 export async function searchTransport({ from, to, budget, mode, startDate, endDate }) {
@@ -88,50 +148,51 @@ export async function searchTransport({ from, to, budget, mode, startDate, endDa
     options: [{ mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', departureTime: 'string', arrivalTime: 'string', tip: 'string' }],
   };
   const dateRange = startDate && endDate ? ` between ${startDate} and ${endDate}` : '';
-  const prompt = `List 8 cheapest ways to travel in India from ${from} to ${to}${dateRange}, total budget ₹${budget}. Include ALL available trains (IRCTC), buses (redBus), and flights if affordable. Show departure and arrival times.${mode ? ` Prefer mode: ${mode}.` : ''}`;
-  const data = await generateJSON(prompt, schema);
+  const prompt = `List 8 cheapest ways to travel in India from ${from} to ${to}${dateRange}, total budget INR ${budget}. Include trains, buses, and flights when relevant. Show departure and arrival times.${mode ? ` Prefer mode: ${mode}.` : ''}`;
+  const data = await generateFeature(prompt, schema);
   if (data?.options?.length) {
-    let options = data.options;
-    if (mode) options = options.filter((o) => o.mode === mode);
-    return withSource({ from, to, budget, startDate, endDate, options }, 'gemini');
+    const options = mode ? data.options.filter((o) => o.mode === mode) : data.options;
+    return withSource({ from, to, budget, startDate, endDate, options }, data.source);
   }
-  let options = mockTransport(to, Number(budget));
-  if (mode) options = options.filter((r) => r.mode === mode);
-  return withSource({ from, to, budget, startDate, endDate, options }, 'mock');
+
+  return unavailable({ from, to, budget, startDate, endDate, options: [] });
 }
 
 export async function searchStays({ destination, budget, type }) {
   const schema = { stays: [{ type: 'hostel|hotel|homestay|airbnb', name: 'string', pricePerNight: 0, rating: 0, area: 'string', amenities: ['string'], photoUrl: 'string' }] };
-  const prompt = `List 10 budget stays in ${destination}, India within ₹${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include ALL available hostels (Zostel-style), hotels, homestays, and Airbnbs. Show amenities and photos.`;
-  const data = await generateJSON(prompt, schema);
+  const prompt = `List 10 budget stays in ${destination}, India within INR ${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include hostels, hotels, homestays, and Airbnbs. Show amenities and photo URLs when available.`;
+  const data = await generateFeature(prompt, schema);
   if (data?.stays?.length) {
-    let stays = data.stays;
-    if (type) stays = stays.filter((s) => s.type === type);
-    return withSource({ destination, budget, stays }, 'gemini');
+    const stays = type ? data.stays.filter((s) => s.type === type) : data.stays;
+    return withSource({ destination, budget, stays }, data.source);
   }
-  let stays = mockStays(destination, Number(budget));
-  if (type) stays = stays.filter((s) => s.type === type);
-  return withSource({ destination, budget, stays }, 'mock');
+
+  return unavailable({ destination, budget, stays: [] });
 }
 
 export async function getAttractions(destination) {
   const schema = { attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, bestTime: 'string', duration: 'string', description: 'string', area: 'string', photoUrl: 'string', famousFor: 'string' }] };
-  const prompt = `List 15 ALL famous tourist attractions in ${destination}, India and its surrounding areas/states. Include historical sites, natural landmarks, religious places, markets, and cultural spots. Show entry fees, best time to visit, duration, detailed description, area/location, photos, and what each place is famous for.`;
-  const data = await generateJSON(prompt, schema);
-  if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, 'gemini');
-  return withSource({ destination, attractions: mockAttractions(destination) }, 'mock');
+  const prompt = `List 15 famous tourist attractions in ${destination}, India and nearby areas. Include historical sites, natural landmarks, religious places, markets, and cultural spots. Show entry fees, best time to visit, duration, description, area/location, photo URLs when available, and what each place is famous for.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, data.source);
+
+  return unavailable({ destination, attractions: [] });
 }
 
 export async function getRecommendations(profile) {
+  const agentResult = await getAgentRecommendations(profile);
+  if (agentResult?.recommendations?.length) return withSource(agentResult, agentResult.source || 'ai-service');
+
   const schema = {
     recommendations: [{ city: 'string', state: 'string', tags: [], reason: 'string', estimatedBudget: 0 }],
   };
   const prompt = `Suggest 5 India destinations for this traveler profile:
 ${JSON.stringify(profile)}
 Only Indian cities/states. Personalize reasons based on travel history and preferences.`;
-  const data = await generateJSON(prompt, schema);
-  if (data?.recommendations?.length) return withSource({ recommendations: data.recommendations }, 'gemini');
-  return null;
+  const data = await generateFeature(prompt, schema);
+  if (data?.recommendations?.length) return withSource({ recommendations: data.recommendations }, data.source);
+
+  return unavailable({ recommendations: [] });
 }
 
 export async function getWeather(destination) {
@@ -143,40 +204,48 @@ export async function getWeather(destination) {
     summary: 'string',
     packingTips: [],
   };
-  const prompt = `Best time to visit ${destination}, India. Monsoon, winter, summer advice and packing tips.`;
-  const data = await generateJSON(prompt, schema);
-  if (data?.summary) return withSource(data, 'gemini');
-  return withSource(mockWeather(destination), 'mock');
+  const prompt = `Best time to visit ${destination}, India. Include monsoon, winter, summer advice and packing tips.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.summary) return withSource(data, data.source);
+
+  return unavailable({
+    destination,
+    bestMonths: [],
+    avoidMonths: [],
+    avgTempC: null,
+    summary: 'Weather advice is unavailable because no AI or weather provider is configured.',
+    packingTips: [],
+  });
 }
 
 export async function getDining(destination, type) {
   const schema = { places: [{ name: 'string', cuisine: 'string', rating: 0, mustTry: 'string', priceRange: 'string', photoUrl: 'string', reviews: ['string'], location: 'string', type: 'cafe|restaurant|shopping' }] };
-  const prompt = `List 15 ALL famous cafes, restaurants, and shopping markets in ${destination}, India. Show ALL together without categorization. Include cuisine, ratings, must-try dishes, price range, photos, customer reviews, and exact location. Do not separate by type - show everything together.`;
-  const data = await generateJSON(prompt, schema);
+  const prompt = `List 15 famous cafes, restaurants, and shopping markets in ${destination}, India. Include cuisine, ratings, must-try dishes, price range, photo URLs when available, short review summaries, exact location, and type.`;
+  const data = await generateFeature(prompt, schema);
   if (data?.places?.length) {
-    let places = data.places;
-    if (type) places = places.filter((p) => p.type === type);
-    return withSource({ destination, places }, 'gemini');
+    const places = type ? data.places.filter((p) => p.type === type) : data.places;
+    return withSource({ destination, places }, data.source);
   }
-  let places = mockDining(destination);
-  if (type) places = places.filter((p) => p.type === type);
-  return withSource({ destination, places }, 'mock');
+
+  return unavailable({ destination, places: [] });
 }
 
 export async function getSchedules(city) {
   const schema = { city: 'string', metro: [{ line: 'string', first: 'string', last: 'string', frequency: 'string' }], bus: [{ route: 'string', first: 'string', last: 'string', frequency: 'string' }], tips: [] };
-  const prompt = `Local bus and metro timings for ${city}, India. Include Delhi/Mumbai/Bengaluru metro if applicable, else city buses.`;
-  const data = await generateJSON(prompt, schema);
-  if (data?.city) return withSource(data, 'gemini');
-  return withSource(mockSchedules(city), 'mock');
+  const prompt = `Local bus and metro timing guidance for ${city}, India. Include metro lines if applicable, city buses if applicable, and verification tips for current schedules.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.city) return withSource(data, data.source);
+
+  return unavailable({ city, metro: [], bus: [], tips: [] });
 }
 
 export async function getGuides(destination) {
-  const schema = { guides: [{ name: 'string', phone: '+91-XXXXXXXXXX', languages: [], rating: 0, pricePerDay: 0, specialty: 'string' }] };
-  const prompt = `List 4 local travel guides for ${destination}, India. Sample phone format +91-9XXXXXXXXX, price per day in INR. Note: illustrative contacts for demo.`;
-  const data = await generateJSON(prompt, schema);
-  if (data?.guides?.length) return withSource({ destination, guides: data.guides }, 'gemini');
-  return withSource({ destination, guides: mockGuides(destination) }, 'mock');
+  const schema = { guides: [{ name: 'string', phone: 'string', languages: [], rating: 0, pricePerDay: 0, specialty: 'string', verification: 'string' }] };
+  const prompt = `List 4 real ways to find local travel guides for ${destination}, India. Prefer guide organizations, official tourism offices, or platform search terms. Do not invent phone numbers. Include price per day in INR if known and how to verify credentials.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.guides?.length) return withSource({ destination, guides: data.guides }, data.source);
+
+  return unavailable({ destination, guides: [] });
 }
 
 export async function getSoloMatchAdvice({ destination, bio, name }) {
@@ -185,14 +254,11 @@ export async function getSoloMatchAdvice({ destination, bio, name }) {
     safetyTips: ['string'],
     groupIdeas: ['string'],
   };
-  const prompt = `Solo traveler going to ${destination}, India. Bio: ${bio || 'Adventure seeker'}. Name: ${name || 'Traveler'}. Give icebreakers, safety tips, group activity ideas.`;
-  const data = await generateJSON(prompt, schema);
-  if (data) return withSource(data, 'gemini');
-  return withSource({
-    icebreakers: [`Anyone else exploring ${destination}?`, 'Looking for a travel buddy for local food tour'],
-    safetyTips: ['Share itinerary with family', 'Use official taxis', 'Keep emergency numbers handy'],
-    groupIdeas: ['Join a walking tour', 'Visit main market together'],
-  }, 'mock');
+  const prompt = `Solo traveler going to ${destination}, India. Bio: ${bio || ''}. Name: ${name || 'Traveler'}. Give icebreakers, safety tips, and group activity ideas.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.icebreakers || data?.safetyTips || data?.groupIdeas) return data;
+
+  return unavailable({ icebreakers: [], safetyTips: [], groupIdeas: [] });
 }
 
 export async function enhanceJournal({ title, content, destination }) {
@@ -201,30 +267,33 @@ export async function enhanceJournal({ title, content, destination }) {
 Title: ${title}
 Content: ${content}
 Polish the writing, add sensory details, keep authentic tone.`;
-  const data = await generateJSON(prompt, schema);
-  if (data) return withSource(data, 'gemini');
-  return withSource({ title, enhancedContent: content, highlights: [], mood: 'adventurous' }, 'mock');
+  const data = await generateFeature(prompt, schema);
+  if (data?.enhancedContent) return data;
+
+  return unavailable({ title, enhancedContent: content, highlights: [], mood: '' });
 }
 
 export async function getBudgetAdvice({ destination, totalBudget, expenses }) {
   const schema = { advice: 'string', savingsTips: ['string'], projectedRemaining: 0, alert: false };
-  const prompt = `Budget advice for ${destination}, India trip. Total ₹${totalBudget}. Expenses so far: ${JSON.stringify(expenses || [])}.`;
-  const data = await generateJSON(prompt, schema);
-  if (data) return withSource(data, 'gemini');
-  return withSource({ advice: 'Track daily spends', savingsTips: ['Eat at local dhabas', 'Use trains over flights'], projectedRemaining: totalBudget, alert: false }, 'mock');
+  const prompt = `Budget advice for ${destination}, India trip. Total INR ${totalBudget}. Expenses so far: ${JSON.stringify(expenses || [])}.`;
+  const data = await generateFeature(prompt, schema);
+  if (data?.advice) return data;
+
+  return unavailable({
+    advice: 'Budget advice is unavailable because no AI provider is configured.',
+    savingsTips: [],
+    projectedRemaining: totalBudget,
+    alert: false,
+  });
 }
 
 export async function generateTripReminders({ destination, budget, name }) {
   const schema = { reminders: [{ title: 'string', message: 'string', type: 'reminder|budget|trip', daysBefore: 0 }] };
-  const prompt = `Create 5 helpful trip reminders for ${name} visiting ${destination}, India, budget ₹${budget}.`;
-  const data = await generateJSON(prompt, schema);
+  const prompt = `Create 5 helpful trip reminders for ${name} visiting ${destination}, India, budget INR ${budget}.`;
+  const data = await generateFeature(prompt, schema);
   if (data?.reminders?.length) return data.reminders;
-  return [
-    { title: 'Trip planned!', message: `Your ${destination} itinerary is ready.`, type: 'trip', daysBefore: 0 },
-    { title: 'Book transport', message: 'Check IRCTC/redBus for best fares.', type: 'reminder', daysBefore: 7 },
-    { title: 'Pack for weather', message: 'Review weather tips before packing.', type: 'reminder', daysBefore: 3 },
-    { title: 'Budget check', message: `Daily budget ~₹${Math.round(budget / 7)}`, type: 'budget', daysBefore: 1 },
-  ];
+
+  return [];
 }
 
-export { isGeminiConfigured };
+export { isDeepSeekConfigured, isGeminiConfigured, isOpenRouterConfigured };

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { allRegions, popularDestinations, states, unionTerritories } from '../data/indiaRegions.js';
+import { allRegions, states, unionTerritories } from '../data/indiaRegions.js';
 
 const router = Router();
 
@@ -9,7 +9,6 @@ router.get('/', (_, res) => {
     unionTerritories: unionTerritories.length,
     total: allRegions.length,
     regions: allRegions,
-    popularDestinations,
   });
 });
 

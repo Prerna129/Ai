@@ -6,9 +6,8 @@ export default function DestinationPicker({ value, onChange, required }) {
 
   useEffect(() => {
     api.getRegions().then((data) => {
-      const cities = (data.popularDestinations || []).map((d) => d.city);
       const capitals = (data.regions || []).map((r) => r.capital?.split(' / ')[0]).filter(Boolean);
-      setOptions([...new Set([...cities, ...capitals])].sort());
+      setOptions([...new Set(capitals)].sort());
     });
   }, []);
 
@@ -19,7 +18,7 @@ export default function DestinationPicker({ value, onChange, required }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        placeholder="Jaipur, Goa, Kerala..."
+        placeholder="City or state"
         autoComplete="off"
       />
       <datalist id="india-destinations">

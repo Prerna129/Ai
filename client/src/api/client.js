@@ -1,5 +1,13 @@
 const API = import.meta.env.VITE_API_URL || '/api';
 
+function queryString(params) {
+  const q = new URLSearchParams();
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') q.set(key, value);
+  });
+  return q.toString();
+}
+
 async function request(path, options = {}) {
   const res = await fetch(`${API}${path}`, {
     headers: { 'Content-Type': 'application/json', ...options.headers },
@@ -14,12 +22,12 @@ export const api = {
   getHealth: () => request('/health'),
   getRegions: () => request('/regions'),
   createUser: (body) => request('/users', { method: 'POST', body: JSON.stringify(body) }),
-  searchTransport: (params) => request(`/transport/search?${new URLSearchParams(params)}`),
-  searchStays: (params) => request(`/stays/search?${new URLSearchParams(params)}`),
+  searchTransport: (params) => request(`/transport/search?${queryString(params)}`),
+  searchStays: (params) => request(`/stays/search?${queryString(params)}`),
   getAttractions: (destination) => request(`/attractions?destination=${encodeURIComponent(destination)}`),
   getRecommendations: (body) => request('/recommendations', { method: 'POST', body: JSON.stringify(body) }),
   searchMatches: (destination) => request(`/matching/search?destination=${encodeURIComponent(destination)}`),
-  getMatchAdvice: (params) => request(`/matching/advice?${new URLSearchParams(params)}`),
+  getMatchAdvice: (params) => request(`/matching/advice?${queryString(params)}`),
   createMatch: (body) => request('/matching', { method: 'POST', body: JSON.stringify(body) }),
   getWeather: (destination) => request(`/weather?destination=${encodeURIComponent(destination)}`),
   getDining: (destination, type) => {
