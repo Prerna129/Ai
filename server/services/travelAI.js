@@ -1,4 +1,5 @@
 import { generateJSON, generateText, isGeminiConfigured } from './gemini.js';
+import { generateJSON as generateJSONOpenRouter, generateText as generateTextOpenRouter, isOpenRouterConfigured } from './openrouter.js';
 import {
   mockTransport,
   mockStays,
@@ -44,8 +45,14 @@ Trip dates: ${startDate || 'flexible'} to ${endDate || 'flexible'}
 Total budget: ₹${budget} INR
 Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots with photos and reviews, 2 local guide profiles (use sample Indian phone format +91-9XXXXXXXXX), and 5 packing/trip tips.`;
 
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.itinerary) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.itinerary) return withSource(data, 'openrouter');
+  }
 
   return withSource(buildMockPlan(name, destination, budget, from, startDate, endDate), 'mock');
 }
@@ -89,12 +96,23 @@ export async function searchTransport({ from, to, budget, mode, startDate, endDa
   };
   const dateRange = startDate && endDate ? ` between ${startDate} and ${endDate}` : '';
   const prompt = `List 8 cheapest ways to travel in India from ${from} to ${to}${dateRange}, total budget ₹${budget}. Include ALL available trains (IRCTC), buses (redBus), and flights if affordable. Show departure and arrival times.${mode ? ` Prefer mode: ${mode}.` : ''}`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.options?.length) {
     let options = data.options;
     if (mode) options = options.filter((o) => o.mode === mode);
     return withSource({ from, to, budget, startDate, endDate, options }, 'gemini');
   }
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.options?.length) {
+      let options = data.options;
+      if (mode) options = options.filter((o) => o.mode === mode);
+      return withSource({ from, to, budget, startDate, endDate, options }, 'openrouter');
+    }
+  }
+
   let options = mockTransport(to, Number(budget));
   if (mode) options = options.filter((r) => r.mode === mode);
   return withSource({ from, to, budget, startDate, endDate, options }, 'mock');
@@ -103,12 +121,23 @@ export async function searchTransport({ from, to, budget, mode, startDate, endDa
 export async function searchStays({ destination, budget, type }) {
   const schema = { stays: [{ type: 'hostel|hotel|homestay|airbnb', name: 'string', pricePerNight: 0, rating: 0, area: 'string', amenities: ['string'], photoUrl: 'string' }] };
   const prompt = `List 10 budget stays in ${destination}, India within ₹${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include ALL available hostels (Zostel-style), hotels, homestays, and Airbnbs. Show amenities and photos.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.stays?.length) {
     let stays = data.stays;
     if (type) stays = stays.filter((s) => s.type === type);
     return withSource({ destination, budget, stays }, 'gemini');
   }
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.stays?.length) {
+      let stays = data.stays;
+      if (type) stays = stays.filter((s) => s.type === type);
+      return withSource({ destination, budget, stays }, 'openrouter');
+    }
+  }
+
   let stays = mockStays(destination, Number(budget));
   if (type) stays = stays.filter((s) => s.type === type);
   return withSource({ destination, budget, stays }, 'mock');
@@ -117,8 +146,15 @@ export async function searchStays({ destination, budget, type }) {
 export async function getAttractions(destination) {
   const schema = { attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, bestTime: 'string', duration: 'string', description: 'string', area: 'string', photoUrl: 'string', famousFor: 'string' }] };
   const prompt = `List 15 ALL famous tourist attractions in ${destination}, India and its surrounding areas/states. Include historical sites, natural landmarks, religious places, markets, and cultural spots. Show entry fees, best time to visit, duration, detailed description, area/location, photos, and what each place is famous for.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, 'openrouter');
+  }
+
   return withSource({ destination, attractions: mockAttractions(destination) }, 'mock');
 }
 
@@ -129,8 +165,15 @@ export async function getRecommendations(profile) {
   const prompt = `Suggest 5 India destinations for this traveler profile:
 ${JSON.stringify(profile)}
 Only Indian cities/states. Personalize reasons based on travel history and preferences.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.recommendations?.length) return withSource({ recommendations: data.recommendations }, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.recommendations?.length) return withSource({ recommendations: data.recommendations }, 'openrouter');
+  }
+
   return null;
 }
 
@@ -144,20 +187,38 @@ export async function getWeather(destination) {
     packingTips: [],
   };
   const prompt = `Best time to visit ${destination}, India. Monsoon, winter, summer advice and packing tips.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.summary) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.summary) return withSource(data, 'openrouter');
+  }
+
   return withSource(mockWeather(destination), 'mock');
 }
 
 export async function getDining(destination, type) {
   const schema = { places: [{ name: 'string', cuisine: 'string', rating: 0, mustTry: 'string', priceRange: 'string', photoUrl: 'string', reviews: ['string'], location: 'string', type: 'cafe|restaurant|shopping' }] };
   const prompt = `List 15 ALL famous cafes, restaurants, and shopping markets in ${destination}, India. Show ALL together without categorization. Include cuisine, ratings, must-try dishes, price range, photos, customer reviews, and exact location. Do not separate by type - show everything together.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.places?.length) {
     let places = data.places;
     if (type) places = places.filter((p) => p.type === type);
     return withSource({ destination, places }, 'gemini');
   }
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.places?.length) {
+      let places = data.places;
+      if (type) places = places.filter((p) => p.type === type);
+      return withSource({ destination, places }, 'openrouter');
+    }
+  }
+
   let places = mockDining(destination);
   if (type) places = places.filter((p) => p.type === type);
   return withSource({ destination, places }, 'mock');
@@ -166,16 +227,30 @@ export async function getDining(destination, type) {
 export async function getSchedules(city) {
   const schema = { city: 'string', metro: [{ line: 'string', first: 'string', last: 'string', frequency: 'string' }], bus: [{ route: 'string', first: 'string', last: 'string', frequency: 'string' }], tips: [] };
   const prompt = `Local bus and metro timings for ${city}, India. Include Delhi/Mumbai/Bengaluru metro if applicable, else city buses.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.city) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.city) return withSource(data, 'openrouter');
+  }
+
   return withSource(mockSchedules(city), 'mock');
 }
 
 export async function getGuides(destination) {
   const schema = { guides: [{ name: 'string', phone: '+91-XXXXXXXXXX', languages: [], rating: 0, pricePerDay: 0, specialty: 'string' }] };
   const prompt = `List 4 local travel guides for ${destination}, India. Sample phone format +91-9XXXXXXXXX, price per day in INR. Note: illustrative contacts for demo.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.guides?.length) return withSource({ destination, guides: data.guides }, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.guides?.length) return withSource({ destination, guides: data.guides }, 'openrouter');
+  }
+
   return withSource({ destination, guides: mockGuides(destination) }, 'mock');
 }
 
@@ -186,8 +261,15 @@ export async function getSoloMatchAdvice({ destination, bio, name }) {
     groupIdeas: ['string'],
   };
   const prompt = `Solo traveler going to ${destination}, India. Bio: ${bio || 'Adventure seeker'}. Name: ${name || 'Traveler'}. Give icebreakers, safety tips, group activity ideas.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data) return withSource(data, 'openrouter');
+  }
+
   return withSource({
     icebreakers: [`Anyone else exploring ${destination}?`, 'Looking for a travel buddy for local food tour'],
     safetyTips: ['Share itinerary with family', 'Use official taxis', 'Keep emergency numbers handy'],
@@ -201,24 +283,45 @@ export async function enhanceJournal({ title, content, destination }) {
 Title: ${title}
 Content: ${content}
 Polish the writing, add sensory details, keep authentic tone.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data) return withSource(data, 'openrouter');
+  }
+
   return withSource({ title, enhancedContent: content, highlights: [], mood: 'adventurous' }, 'mock');
 }
 
 export async function getBudgetAdvice({ destination, totalBudget, expenses }) {
   const schema = { advice: 'string', savingsTips: ['string'], projectedRemaining: 0, alert: false };
   const prompt = `Budget advice for ${destination}, India trip. Total ₹${totalBudget}. Expenses so far: ${JSON.stringify(expenses || [])}.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data) return withSource(data, 'gemini');
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data) return withSource(data, 'openrouter');
+  }
+
   return withSource({ advice: 'Track daily spends', savingsTips: ['Eat at local dhabas', 'Use trains over flights'], projectedRemaining: totalBudget, alert: false }, 'mock');
 }
 
 export async function generateTripReminders({ destination, budget, name }) {
   const schema = { reminders: [{ title: 'string', message: 'string', type: 'reminder|budget|trip', daysBefore: 0 }] };
   const prompt = `Create 5 helpful trip reminders for ${name} visiting ${destination}, India, budget ₹${budget}.`;
-  const data = await generateJSON(prompt, schema);
+  let data = await generateJSON(prompt, schema);
   if (data?.reminders?.length) return data.reminders;
+
+  // Fallback to OpenRouter if Gemini fails
+  if (isOpenRouterConfigured()) {
+    data = await generateJSONOpenRouter(prompt, schema);
+    if (data?.reminders?.length) return data.reminders;
+  }
+
   return [
     { title: 'Trip planned!', message: `Your ${destination} itinerary is ready.`, type: 'trip', daysBefore: 0 },
     { title: 'Book transport', message: 'Check IRCTC/redBus for best fares.', type: 'reminder', daysBefore: 7 },
@@ -227,4 +330,4 @@ export async function generateTripReminders({ destination, budget, name }) {
   ];
 }
 
-export { isGeminiConfigured };
+export { isGeminiConfigured, isOpenRouterConfigured };
