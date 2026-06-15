@@ -10,6 +10,8 @@ import cors from 'cors';
 import connectDB, { isDbReady } from './config/db.js';
 import { storageMode } from './services/storage.js';
 import { isGeminiConfigured } from './services/gemini.js';
+import { isDeepSeekConfigured } from './services/deepseek.js';
+import { isOpenRouterConfigured } from './services/openrouter.js';
 import regionsRouter from './routes/regions.js';
 import usersRouter from './routes/users.js';
 import transportRouter from './routes/transport.js';
@@ -36,14 +38,24 @@ app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+app.get('/', (_, res) => {
+  res.type('html').send(`
+    <h1>Bharat Yatra API</h1>
+    <p>The backend is running. Open the React app at <a href="http://localhost:5173">http://localhost:5173</a>.</p>
+    <p>API health: <a href="/api/health">/api/health</a></p>
+  `);
+});
+
 app.get('/api/health', (_, res) => {
   res.json({
     status: 'ok',
     service: 'bharat-yatra-api',
     database: isDbReady() ? 'mongodb' : 'memory',
     storage: storageMode(),
+    deepseek: isDeepSeekConfigured(),
     gemini: isGeminiConfigured(),
-    ai: isGeminiConfigured() ? 'gemini' : 'mock',
+    openrouter: isOpenRouterConfigured(),
+    ai: isDeepSeekConfigured() ? 'deepseek' : isGeminiConfigured() ? 'gemini' : isOpenRouterConfigured() ? 'openrouter' : 'unavailable',
   });
 });
 
@@ -65,7 +77,8 @@ app.use('/api/plan', planRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
-  res.status(err.status || 500).json({ error: err.message || 'Server error' });
+  const status = err.status || (err.name === 'ValidationError' || err.name === 'CastError' ? 400 : 500);
+  res.status(status).json({ error: err.message || 'Server error' });
 });
 
 const server = app.listen(PORT, () => {

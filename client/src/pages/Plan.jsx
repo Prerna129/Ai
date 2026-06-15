@@ -12,7 +12,7 @@ export default function Plan() {
     name: trip?.name || '',
     destination: trip?.destination || '',
     totalBudget: trip?.totalBudget || '',
-    from: trip?.from || 'New Delhi',
+    from: trip?.from || '',
     startDate: trip?.startDate || '',
     endDate: trip?.endDate || '',
   });
@@ -40,7 +40,7 @@ export default function Plan() {
     };
 
     try {
-      let userId = trip?.userId;
+      let userId = null;
       try {
         const user = await api.createUser({
           name: form.name,
@@ -81,7 +81,7 @@ export default function Plan() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             required
-            placeholder="Rahul Sharma"
+            placeholder="Your name"
           />
         </div>
         <div className="form-group">
@@ -101,7 +101,7 @@ export default function Plan() {
             value={form.totalBudget}
             onChange={(e) => setForm({ ...form, totalBudget: e.target.value })}
             required
-            placeholder="25000"
+            placeholder="Total trip budget"
           />
         </div>
         <div className="form-group">
@@ -109,7 +109,8 @@ export default function Plan() {
           <input
             value={form.from}
             onChange={(e) => setForm({ ...form, from: e.target.value })}
-            placeholder="New Delhi"
+            required
+            placeholder="Your city"
           />
         </div>
         <div className="form-group">

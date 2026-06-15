@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as storage from '../services/storage.js';
+import { requireFields } from '../utils/request.js';
 
 const router = Router();
 
@@ -14,6 +15,7 @@ router.get('/:userId', async (req, res, next) => {
 
 router.post('/', async (req, res, next) => {
   try {
+    requireFields(req.body, ['userId', 'title', 'message']);
     const notification = await storage.createNotification(req.body);
     res.status(201).json(notification);
   } catch (err) {

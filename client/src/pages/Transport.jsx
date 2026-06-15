@@ -20,8 +20,8 @@ export default function Transport() {
     api
       .searchTransport({ 
         to: trip.destination, 
-        budget: trip.totalBudget || 10000, 
-        from: trip.from || 'New Delhi',
+        budget: trip.totalBudget, 
+        from: trip.from,
         startDate: trip.startDate,
         endDate: trip.endDate
       })

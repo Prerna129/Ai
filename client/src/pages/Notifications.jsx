@@ -28,7 +28,7 @@ export default function Notifications() {
     <PageShell title="Notifications" subtitle="Trip tasks and timing alerts.">
       {trip?.userId && (
         <button type="button" className="btn btn-secondary" onClick={addReminder} style={{ marginBottom: '1rem' }}>
-          Add sample reminder
+          Add reminder
         </button>
       )}
       {!trip?.userId && <div className="alert">Complete Plan Trip to save your user profile.</div>}

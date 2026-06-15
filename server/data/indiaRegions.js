@@ -41,17 +41,6 @@ export const unionTerritories = [
   { code: 'PY', name: 'Puducherry', capital: 'Puducherry' },
 ];
 
-export const popularDestinations = [
-  { city: 'Jaipur', state: 'Rajasthan', tags: ['heritage', 'forts'] },
-  { city: 'Goa', state: 'Goa', tags: ['beaches', 'nightlife'] },
-  { city: 'Manali', state: 'Himachal Pradesh', tags: ['mountains', 'adventure'] },
-  { city: 'Varanasi', state: 'Uttar Pradesh', tags: ['spiritual', 'ghats'] },
-  { city: 'Kerala Backwaters', state: 'Kerala', tags: ['nature', 'houseboats'] },
-  { city: 'Leh', state: 'Ladakh', tags: ['high-altitude', 'biking'] },
-  { city: 'Rishikesh', state: 'Uttarakhand', tags: ['yoga', 'rafting'] },
-  { city: 'Mysuru', state: 'Karnataka', tags: ['palace', 'culture'] },
-];
-
 export const allRegions = [
   ...states.map((r) => ({ ...r, type: 'state' })),
   ...unionTerritories.map((r) => ({ ...r, type: 'union_territory' })),

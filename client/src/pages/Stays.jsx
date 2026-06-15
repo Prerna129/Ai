@@ -11,19 +11,21 @@ export default function Stays() {
   const { trip } = useTrip();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [budgetInput, setBudgetInput] = useState(trip?.totalBudget || 10000);
+  const [budgetInput, setBudgetInput] = useState(trip?.totalBudget || '');
 
-  const handleSearch = () => {
-    if (!trip?.destination) return;
+  const handleSearch = (budget = budgetInput) => {
+    if (!trip?.destination || !budget) return;
     setLoading(true);
     api
-      .searchStays({ destination: trip.destination, budget: Number(budgetInput) })
+      .searchStays({ destination: trip.destination, budget: Number(budget) })
       .then(setData)
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
-    handleSearch();
+    const nextBudget = trip?.totalBudget || budgetInput;
+    if (trip?.totalBudget) setBudgetInput(trip.totalBudget);
+    handleSearch(nextBudget);
   }, [trip]);
 
   return (

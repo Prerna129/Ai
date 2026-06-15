@@ -1,463 +1,120 @@
 {
   "users": [
     {
-      "_id": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
-      "name": "Rahul",
-      "destination": "Jaipur",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-05T12:39:35.300Z",
-      "updatedAt": "2026-06-05T12:39:35.300Z"
-    },
-    {
-      "_id": "de20527f-64b3-4215-9673-158a0bcd32f2",
-      "name": "Ayush Raj",
-      "destination": "Patna",
-      "totalBudget": 10000,
-      "createdAt": "2026-06-05T16:48:45.389Z",
-      "updatedAt": "2026-06-05T16:48:45.389Z"
-    },
-    {
-      "_id": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
-      "name": "Ayush Raj",
-      "destination": "Patna",
-      "totalBudget": 10000,
-      "createdAt": "2026-06-05T17:00:33.918Z",
-      "updatedAt": "2026-06-05T17:00:33.918Z"
-    },
-    {
-      "_id": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
+      "_id": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
       "name": "Ayush Raj",
       "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-05T17:01:12.933Z",
-      "updatedAt": "2026-06-05T17:01:12.933Z"
+      "totalBudget": 50000,
+      "createdAt": "2026-06-15T18:59:54.204Z",
+      "updatedAt": "2026-06-15T18:59:54.204Z"
     },
     {
-      "_id": "f58630de-e91c-4510-9a19-d3c894c03b54",
+      "_id": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
       "name": "Ayush Raj",
       "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-07T13:43:54.538Z",
-      "updatedAt": "2026-06-07T13:43:54.538Z"
-    },
-    {
-      "_id": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-07T13:45:04.465Z",
-      "updatedAt": "2026-06-07T13:45:04.467Z"
-    },
-    {
-      "_id": "09059eae-dd6d-4b30-924d-49867cc3de4c",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-07T16:51:08.178Z",
-      "updatedAt": "2026-06-07T16:51:08.178Z"
-    },
-    {
-      "_id": "bf2d574d-0ada-49d9-9e5e-c18a27f1347c",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-07T16:51:11.132Z",
-      "updatedAt": "2026-06-07T16:51:11.133Z"
-    },
-    {
-      "_id": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-07T17:20:44.964Z",
-      "updatedAt": "2026-06-07T17:20:44.964Z"
-    },
-    {
-      "_id": "8d996e82-fb64-4871-af4b-29dd2ed9ee65",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-08T16:48:53.668Z",
-      "updatedAt": "2026-06-08T16:48:53.668Z"
-    },
-    {
-      "_id": "ba564b0c-6e38-4119-929f-dbc45796ea50",
-      "name": "Ayush Raj",
-      "destination": "New Delhi",
-      "totalBudget": 25000,
-      "createdAt": "2026-06-08T16:49:00.936Z",
-      "updatedAt": "2026-06-08T16:49:00.939Z"
+      "totalBudget": 50000,
+      "createdAt": "2026-06-15T19:01:19.240Z",
+      "updatedAt": "2026-06-15T19:01:19.240Z"
     }
   ],
   "journal": [],
-  "budgets": [
-    {
-      "_id": "6d523951-a6c4-44ed-ab5c-600bd5fb6edb",
-      "expenses": [
-        {
-          "amount": 500,
-          "category": "food",
-          "note": "",
-          "date": "2026-06-05T16:51:14.208Z"
-        }
-      ],
-      "alertThreshold": 0.9,
-      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
-      "tripName": "Patna",
-      "totalBudget": 10000,
-      "dailyBudget": 1428,
-      "createdAt": "2026-06-05T16:51:02.861Z",
-      "updatedAt": "2026-06-05T16:51:14.208Z"
-    },
-    {
-      "_id": "013120ed-117b-4575-a1d4-2a538ca12717",
-      "expenses": [
-        {
-          "amount": 5000,
-          "category": "food",
-          "note": "",
-          "date": "2026-06-06T08:02:48.720Z"
-        },
-        {
-          "amount": 10000,
-          "category": "shopping",
-          "note": "",
-          "date": "2026-06-06T08:02:59.591Z"
-        },
-        {
-          "amount": 5000,
-          "category": "activities",
-          "note": "",
-          "date": "2026-06-06T08:03:09.353Z"
-        },
-        {
-          "amount": 6000,
-          "category": "transport",
-          "note": "",
-          "date": "2026-06-06T08:03:15.892Z"
-        }
-      ],
-      "alertThreshold": 0.9,
-      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
-      "tripName": "New Delhi",
-      "totalBudget": 25000,
-      "dailyBudget": 3571,
-      "createdAt": "2026-06-06T08:02:38.043Z",
-      "updatedAt": "2026-06-06T08:03:15.892Z"
-    },
-    {
-      "_id": "ac5be876-cdff-4d6f-afa5-35182357cb34",
-      "expenses": [],
-      "alertThreshold": 0.9,
-      "userId": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "tripName": "New Delhi",
-      "totalBudget": 25000,
-      "dailyBudget": 3571,
-      "createdAt": "2026-06-07T17:21:45.890Z",
-      "updatedAt": "2026-06-07T17:21:45.890Z"
-    }
-  ],
+  "budgets": [],
   "notifications": [
     {
-      "_id": "10ae42f4-ccc0-4209-b9eb-672df8dd45c5",
+      "_id": "6b6efcab-32b3-4836-b42a-87157b279961",
       "read": false,
-      "userId": "ba564b0c-6e38-4119-929f-dbc45796ea50",
-      "title": "Budget check",
-      "message": "Daily budget ~₹3571",
+      "userId": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
+      "title": "Stay Alert and Respect Local Customs",
+      "message": "Avoid venturing alone at night in unfamiliar areas. Use only prepaid auto rickshaws or Ola/Uber. Remove shoes before entering temples. Avoid public displays of affection.",
+      "type": "reminder",
+      "createdAt": "2026-06-15T19:02:13.035Z"
+    },
+    {
+      "_id": "bd7f0230-a2dd-4d37-af48-dd32eba8909c",
+      "read": false,
+      "userId": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
+      "title": "Visit Red Fort and India Gate",
+      "message": "Entry to India Gate is free; Red Fort costs INR 35 for Indians. Book tickets online to skip queues. Cover your head at religious sites like Akshardham Temple (free entry).",
+      "type": "trip",
+      "createdAt": "2026-06-15T19:02:13.033Z"
+    },
+    {
+      "_id": "42bd3694-81d1-4a93-9b68-ccb92f7257d9",
+      "read": false,
+      "userId": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
+      "title": "Pack Light and Stay Hydrated",
+      "message": "New Delhi in summer can be 40°C+; pack cotton clothes, sunglasses, and a refillable water bottle. Tap water is not safe; buy bottled water (INR 20).",
+      "type": "reminder",
+      "scheduledAt": "2026-06-16T19:02:13.030Z",
+      "createdAt": "2026-06-15T19:02:13.030Z"
+    },
+    {
+      "_id": "620066c6-bd22-48b6-945e-406ada934cd7",
+      "read": false,
+      "userId": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
+      "title": "Budget Breakfast and Commute",
+      "message": "Street food like parathas or samosas cost INR 20-50, and Metro rides are INR 10-60. Keep cash for small vendors. Allocate about INR 500/day for food and local transport.",
       "type": "budget",
-      "scheduledAt": "2026-06-09T16:49:01.994Z",
-      "createdAt": "2026-06-08T16:49:01.994Z"
+      "scheduledAt": "2026-06-18T19:02:13.028Z",
+      "createdAt": "2026-06-15T19:02:13.028Z"
     },
     {
-      "_id": "133771cb-c31c-48a1-abc8-ff03c433dc11",
+      "_id": "2b938668-74aa-4b91-a453-340ba15cbfd8",
       "read": false,
-      "userId": "ba564b0c-6e38-4119-929f-dbc45796ea50",
-      "title": "Pack for weather",
-      "message": "Review weather tips before packing.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-11T16:49:01.990Z",
-      "createdAt": "2026-06-08T16:49:01.990Z"
-    },
-    {
-      "_id": "e96170da-a72b-42a9-ad2f-2f173371e251",
-      "read": false,
-      "userId": "ba564b0c-6e38-4119-929f-dbc45796ea50",
-      "title": "Book transport",
-      "message": "Check IRCTC/redBus for best fares.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-15T16:49:01.985Z",
-      "createdAt": "2026-06-08T16:49:01.985Z"
-    },
-    {
-      "_id": "dadb7039-57aa-4070-92c1-710c9c7872e8",
-      "read": false,
-      "userId": "ba564b0c-6e38-4119-929f-dbc45796ea50",
-      "title": "Trip planned!",
-      "message": "Your New Delhi itinerary is ready.",
+      "userId": "29fabaf7-eb90-4b71-85af-963d143c1d1c",
+      "title": "Book Flights and Hotels Early",
+      "message": "To get the best deals within your INR 50,000 budget, book flights and hotels at least 2 weeks in advance. Consider budget hotels or hostels near central areas like Connaught Place (approx INR 1,500-3,000 per night).",
       "type": "trip",
-      "createdAt": "2026-06-08T16:49:01.982Z"
+      "scheduledAt": "2026-06-29T19:02:13.024Z",
+      "createdAt": "2026-06-15T19:02:13.025Z"
     },
     {
-      "_id": "b15d051f-3d60-4310-8771-e31540408a04",
+      "_id": "58b14d7f-b811-467c-80e8-fd51f36ac940",
       "read": false,
-      "userId": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "title": "Budget check",
-      "message": "Daily budget ~₹3571",
+      "userId": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
+      "title": "Use Prepaid Auto Rickshaws",
+      "message": "At major metro stations and tourist spots, use prepaid auto rickshaw counters to avoid haggling and overcharging. Fixed fares save money.",
+      "type": "reminder",
+      "createdAt": "2026-06-15T19:00:47.858Z"
+    },
+    {
+      "_id": "2ba20d6b-1f1c-4e5b-8a5a-65952ef67a04",
+      "read": false,
+      "userId": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
+      "title": "Visit Red Fort on Friday",
+      "message": "Entry is free on Fridays for Indian citizens. Check ID proof. Other days entry is INR 35. Save money and enjoy heritage.",
       "type": "budget",
-      "scheduledAt": "2026-06-08T17:20:45.550Z",
-      "createdAt": "2026-06-07T17:20:45.550Z"
+      "scheduledAt": "2026-06-18T19:00:47.855Z",
+      "createdAt": "2026-06-15T19:00:47.855Z"
     },
     {
-      "_id": "f8b31185-a658-4c57-9123-2f1ca38d248a",
+      "_id": "8ea75f2f-a6e1-4b10-86e4-409a9a42bba3",
       "read": false,
-      "userId": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "title": "Pack for weather",
-      "message": "Review weather tips before packing.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-10T17:20:45.547Z",
-      "createdAt": "2026-06-07T17:20:45.547Z"
-    },
-    {
-      "_id": "c29d903b-c4b4-4db4-a916-74d7f39e7180",
-      "read": false,
-      "userId": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "title": "Book transport",
-      "message": "Check IRCTC/redBus for best fares.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-14T17:20:45.545Z",
-      "createdAt": "2026-06-07T17:20:45.545Z"
-    },
-    {
-      "_id": "4ad212e0-6145-41d0-932a-11d4e647348a",
-      "read": false,
-      "userId": "d7bd8c3e-d551-4c07-8cc5-7c79e94edc52",
-      "title": "Trip planned!",
-      "message": "Your New Delhi itinerary is ready.",
+      "userId": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
+      "title": "Try Street Food at Chandni Chowk",
+      "message": "Don't miss the famous parathas at Paranthe Wali Gali and jalebis. Budget about INR 200 for a hearty meal.",
       "type": "trip",
-      "createdAt": "2026-06-07T17:20:45.543Z"
+      "createdAt": "2026-06-15T19:00:47.851Z"
     },
     {
-      "_id": "b59d7662-b7e6-4a9d-ace5-817434085e8b",
+      "_id": "21c8f7e2-3987-4aa9-a6ca-5dd7757dd665",
       "read": false,
-      "userId": "bf2d574d-0ada-49d9-9e5e-c18a27f1347c",
-      "title": "Budget check",
-      "message": "Daily budget ~₹3571",
+      "userId": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
+      "title": "Carry Reusable Water Bottle",
+      "message": "Stay hydrated and save money. Refill your bottle at hotels or free water ATMs. Avoid buying plastic bottles at tourist spots.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-16T19:00:47.849Z",
+      "createdAt": "2026-06-15T19:00:47.849Z"
+    },
+    {
+      "_id": "f322c3f5-c21d-4ea9-88da-19f178fca71d",
+      "read": false,
+      "userId": "053dba3d-3b5b-40f9-be0d-f4f065c47f18",
+      "title": "Book Metro Smart Card",
+      "message": "Save money on Delhi Metro by getting a smart card from any station. It offers a 10% discount on fares and avoids queues.",
       "type": "budget",
-      "scheduledAt": "2026-06-08T16:51:11.614Z",
-      "createdAt": "2026-06-07T16:51:11.614Z"
-    },
-    {
-      "_id": "5c20a43b-6d6b-44c7-bd3d-d566359cd436",
-      "read": false,
-      "userId": "bf2d574d-0ada-49d9-9e5e-c18a27f1347c",
-      "title": "Pack for weather",
-      "message": "Review weather tips before packing.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-10T16:51:11.611Z",
-      "createdAt": "2026-06-07T16:51:11.611Z"
-    },
-    {
-      "_id": "d1a5ff37-53b0-49e6-b408-f57ee3e546af",
-      "read": false,
-      "userId": "bf2d574d-0ada-49d9-9e5e-c18a27f1347c",
-      "title": "Book transport",
-      "message": "Check IRCTC/redBus for best fares.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-14T16:51:11.608Z",
-      "createdAt": "2026-06-07T16:51:11.608Z"
-    },
-    {
-      "_id": "7a220258-9234-4b3b-8f1f-772e0e26a328",
-      "read": false,
-      "userId": "bf2d574d-0ada-49d9-9e5e-c18a27f1347c",
-      "title": "Trip planned!",
-      "message": "Your New Delhi itinerary is ready.",
-      "type": "trip",
-      "createdAt": "2026-06-07T16:51:11.604Z"
-    },
-    {
-      "_id": "25a59cd1-58c3-47e6-9472-bd4a3976a350",
-      "read": false,
-      "userId": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "title": "Stay Alert to Local Touts and Scams",
-      "message": "Be cautious around transit hubs like New Delhi Railway Station or popular markets. Ignore auto-rickshaw drivers claiming your hotel is 'closed' or 'burnt down', and rely strictly on official app-based rides (Ola/Uber/InDrive) or the Delhi Metro.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-08T13:45:26.463Z",
-      "createdAt": "2026-06-07T13:45:26.463Z"
-    },
-    {
-      "_id": "29044b84-360e-46da-b01b-82a79f24f4b2",
-      "read": false,
-      "userId": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "title": "Pack According to Delhi's Season",
-      "message": "Delhi experiences extreme weather. Pack heavy woolens and an N95 mask if visiting between November and January, or extremely light cottons, sunglasses, and sunscreen if traveling during the summer months.",
-      "type": "trip",
-      "scheduledAt": "2026-06-09T13:45:26.459Z",
-      "createdAt": "2026-06-07T13:45:26.459Z"
-    },
-    {
-      "_id": "696b4f0a-bc9e-4434-bb23-434aa51ed9a3",
-      "read": false,
-      "userId": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "title": "Pre-book ASI Monument Tickets Online",
-      "message": "Avoid long queues under the sun at major heritage sites like the Red Fort, Qutub Minar, and Humayun's Tomb. Book your entry tickets online through the official ASI portal to get a discount and save precious sightseeing time.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-10T13:45:26.455Z",
-      "createdAt": "2026-06-07T13:45:26.455Z"
-    },
-    {
-      "_id": "9922fa56-54a8-4620-a366-a5f93d517d14",
-      "read": false,
-      "userId": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "title": "Allocate Accommodation & Food Budget",
-      "message": "To stay within your ₹25,000 budget, allocate around ₹1,500 to ₹2,000 per night for safe, well-connected stays in areas like Karol Bagh or Connaught Place. Reserve ₹8,000 for food, Metro travel, and shopping at local markets.",
-      "type": "budget",
-      "scheduledAt": "2026-06-12T13:45:26.451Z",
-      "createdAt": "2026-06-07T13:45:26.452Z"
-    },
-    {
-      "_id": "e0e5cec2-ad21-450d-99e3-1b55e1116570",
-      "read": false,
-      "userId": "25b6e0ba-f496-4e14-aca6-48dba8674b7c",
-      "title": "Get a Delhi Metro Smart Card",
-      "message": "Hi Ayush, avoid long ticketing queues by getting a Delhi Metro Smart Card or using the DMRC Momentum 2.0 app. It will save you 10-20% on fares, helping you easily manage your ₹25,000 budget while exploring the city.",
-      "type": "trip",
-      "scheduledAt": "2026-06-08T13:45:26.448Z",
-      "createdAt": "2026-06-07T13:45:26.448Z"
-    },
-    {
-      "_id": "b874e5db-691c-4cbb-96d5-6a8b42473f71",
-      "read": false,
-      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
-      "title": "Budget check",
-      "message": "Daily budget ~₹3571",
-      "type": "budget",
-      "scheduledAt": "2026-06-06T17:01:13.514Z",
-      "createdAt": "2026-06-05T17:01:13.514Z"
-    },
-    {
-      "_id": "61f0638d-c9d2-4785-bfc2-36c12fe3962c",
-      "read": false,
-      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
-      "title": "Pack for weather",
-      "message": "Review weather tips before packing.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-08T17:01:13.512Z",
-      "createdAt": "2026-06-05T17:01:13.512Z"
-    },
-    {
-      "_id": "7c868e87-0e67-4ba6-bac9-227d50af1a4d",
-      "read": false,
-      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
-      "title": "Book transport",
-      "message": "Check IRCTC/redBus for best fares.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-12T17:01:13.509Z",
-      "createdAt": "2026-06-05T17:01:13.510Z"
-    },
-    {
-      "_id": "6168189f-cb0b-4047-bdae-26ec769666c0",
-      "read": false,
-      "userId": "30d411b8-6e24-4d25-8939-ab1c667a2e8f",
-      "title": "Trip planned!",
-      "message": "Your New Delhi itinerary is ready.",
-      "type": "trip",
-      "createdAt": "2026-06-05T17:01:13.506Z"
-    },
-    {
-      "_id": "9413464b-c6ca-49a4-b1fd-bd5f910890b0",
-      "read": false,
-      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
-      "title": "Budget check",
-      "message": "Daily budget ~₹1429",
-      "type": "budget",
-      "scheduledAt": "2026-06-06T17:00:34.469Z",
-      "createdAt": "2026-06-05T17:00:34.469Z"
-    },
-    {
-      "_id": "8c9ab658-310c-4a34-b933-8c88481a6a0e",
-      "read": false,
-      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
-      "title": "Pack for weather",
-      "message": "Review weather tips before packing.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-08T17:00:34.466Z",
-      "createdAt": "2026-06-05T17:00:34.466Z"
-    },
-    {
-      "_id": "bcb4861d-2847-47c8-b8e1-006adf3bddc4",
-      "read": false,
-      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
-      "title": "Book transport",
-      "message": "Check IRCTC/redBus for best fares.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-12T17:00:34.464Z",
-      "createdAt": "2026-06-05T17:00:34.464Z"
-    },
-    {
-      "_id": "cfe37685-0897-4021-9e63-0a047105ab28",
-      "read": false,
-      "userId": "11c8affb-b970-4dac-ac46-3b36ad3c01ee",
-      "title": "Trip planned!",
-      "message": "Your Patna itinerary is ready.",
-      "type": "trip",
-      "createdAt": "2026-06-05T17:00:34.462Z"
-    },
-    {
-      "_id": "99d6fcc6-4506-4a23-a05f-ec90679562a0",
-      "read": false,
-      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
-      "title": "Budget check",
-      "message": "Daily budget: ₹1,429",
-      "type": "budget",
-      "createdAt": "2026-06-05T16:48:45.520Z"
-    },
-    {
-      "_id": "69040d53-770d-4929-bbbf-7c33d1184bb3",
-      "read": false,
-      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
-      "title": "Pack checklist",
-      "message": "Review weather tips and book transport.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-07T16:48:45.515Z",
-      "createdAt": "2026-06-05T16:48:45.517Z"
-    },
-    {
-      "_id": "22afeb32-69d2-4ddc-b1f2-dc848196eb18",
-      "read": false,
-      "userId": "de20527f-64b3-4215-9673-158a0bcd32f2",
-      "title": "Trip planned!",
-      "message": "Your itinerary for Patna is ready.",
-      "type": "trip",
-      "createdAt": "2026-06-05T16:48:45.515Z"
-    },
-    {
-      "_id": "487c228d-5a0a-42d3-a9a1-3037546e4ce6",
-      "read": false,
-      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
-      "title": "Budget check",
-      "message": "Daily budget: ₹3,571",
-      "type": "budget",
-      "createdAt": "2026-06-05T12:39:35.365Z"
-    },
-    {
-      "_id": "36658ffc-81de-4375-ab8b-b2ab2e9a2ddd",
-      "read": false,
-      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
-      "title": "Pack checklist",
-      "message": "Review weather tips and book transport.",
-      "type": "reminder",
-      "scheduledAt": "2026-06-07T12:39:35.364Z",
-      "createdAt": "2026-06-05T12:39:35.365Z"
-    },
-    {
-      "_id": "f0a16a5f-2384-4de3-be29-109d58a3011d",
-      "read": false,
-      "userId": "80a02ab4-bc7e-4851-a243-3aa1412a55ad",
-      "title": "Trip planned!",
-      "message": "Your itinerary for Jaipur is ready.",
-      "type": "trip",
-      "createdAt": "2026-06-05T12:39:35.364Z"
+      "scheduledAt": "2026-06-17T19:00:47.845Z",
+      "createdAt": "2026-06-15T19:00:47.845Z"
     }
   ],
   "matches": []

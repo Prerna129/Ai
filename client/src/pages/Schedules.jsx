@@ -11,11 +11,11 @@ export default function Schedules() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const city = trip?.destination?.split(',')[0]?.trim() || 'Delhi';
     if (!trip?.destination) {
       setLoading(false);
       return;
     }
+    const city = trip.destination.split(',')[0].trim();
     api
       .getSchedules(city)
       .then(setData)

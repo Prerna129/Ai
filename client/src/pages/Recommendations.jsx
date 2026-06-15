@@ -16,7 +16,7 @@ export default function Recommendations() {
     api
       .getRecommendations({
         userId: trip?.userId,
-        preferences: { tags: ['heritage', 'nature', 'beaches'] },
+        preferences: trip?.destination ? { currentDestination: trip.destination } : {},
       })
       .then(setData)
       .finally(() => setLoading(false));

@@ -23,7 +23,7 @@ export default function Guides() {
   }, [trip]);
 
   return (
-    <PageShell title="Local Guides" subtitle="Gemini-suggested guides (verify before booking)." needsTrip>
+    <PageShell title="Local Guides" subtitle="AI-suggested guide options to verify before booking." needsTrip>
       {data && (
         <p style={{ marginBottom: '1rem' }}>
           <SourceBadge source={data.source} />
@@ -31,7 +31,7 @@ export default function Guides() {
       )}
       {loading && <p className="loading">Finding guides…</p>}
       <div className="alert" style={{ marginBottom: '1rem' }}>
-        Guide contacts are AI-generated samples. Always verify credentials on-site before hiring.
+        Always verify guide credentials, pricing, and booking details before hiring.
       </div>
       {data?.guides?.map((g) => (
         <div key={g.phone + g.name} className="card" style={{ marginBottom: '0.75rem' }}>

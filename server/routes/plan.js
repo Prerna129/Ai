@@ -1,17 +1,16 @@
 import { Router } from 'express';
 import * as storage from '../services/storage.js';
 import * as travelAI from '../services/travelAI.js';
+import { numberParam, requireFields } from '../utils/request.js';
 
 const router = Router();
 
 router.post('/', async (req, res, next) => {
   try {
-    const { name, destination, totalBudget, from = 'New Delhi', userId, startDate, endDate } = req.body;
-    if (!name || !destination || !totalBudget) {
-      return res.status(400).json({ error: 'name, destination, and totalBudget are required' });
-    }
+    requireFields(req.body, ['name', 'destination', 'totalBudget', 'from']);
+    const { name, destination, totalBudget, from, userId, startDate, endDate } = req.body;
 
-    const budget = Number(totalBudget);
+    const budget = numberParam(totalBudget, 'totalBudget');
     const plan = await travelAI.planTrip({ name, destination, totalBudget: budget, from, startDate, endDate });
 
     if (userId) {
@@ -20,13 +19,17 @@ router.post('/', async (req, res, next) => {
         const scheduledAt = r.daysBefore
           ? new Date(Date.now() + r.daysBefore * 86400000)
           : undefined;
-        await storage.createNotification({
-          userId,
-          title: r.title,
-          message: r.message,
-          type: r.type || 'reminder',
-          scheduledAt,
-        });
+        try {
+          await storage.createNotification({
+            userId,
+            title: r.title,
+            message: r.message,
+            type: r.type || 'reminder',
+            scheduledAt,
+          });
+        } catch (notificationErr) {
+          console.warn('Skipping trip reminder:', notificationErr.message);
+        }
       }
     }
 

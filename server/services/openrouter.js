@@ -57,7 +57,7 @@ export async function generateJSON(userPrompt, schema = null) {
     return null;
   } catch (err) {
     console.error('OpenRouter API error:', err.message);
-    console.error('Full error:', err.response?.data || err);
+    if (err.response?.data) console.error('OpenRouter API response:', err.response.data);
     return null;
   }
 }

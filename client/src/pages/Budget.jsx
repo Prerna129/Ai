@@ -23,8 +23,8 @@ export default function Budget() {
     const b = await api.createBudget({
       userId: trip.userId,
       tripName: trip.destination,
-      totalBudget: trip.totalBudget || 10000,
-      dailyBudget: Math.floor((trip.totalBudget || 10000) / 7),
+      totalBudget: trip.totalBudget,
+      dailyBudget: Math.floor(trip.totalBudget / 7),
       alertThreshold: 0.9,
     });
     setBudgets((prev) => [...prev, { ...b, spent: 0, remaining: b.totalBudget, alert: false }]);

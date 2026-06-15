@@ -2,13 +2,12 @@ import { Router } from 'express';
 import User from '../models/User.js';
 import { isDbReady } from '../config/db.js';
 import { memoryStore } from '../store/memoryStore.js';
-import { popularDestinations } from '../data/indiaRegions.js';
 import * as travelAI from '../services/travelAI.js';
 
 const router = Router();
 
 async function loadProfile(userId, preferences) {
-  let profile = { preferences: preferences || { tags: ['heritage', 'nature'] }, travelHistory: [] };
+  let profile = { preferences: preferences || {}, travelHistory: [] };
   if (!userId) return profile;
 
   if (isDbReady()) {
@@ -40,15 +39,7 @@ router.post('/', async (req, res, next) => {
     const { userId, preferences } = req.body;
     const profile = await loadProfile(userId, preferences);
     const aiResult = await travelAI.getRecommendations(profile);
-    if (aiResult) return res.json(aiResult);
-
-    const tags = profile.preferences?.tags || ['heritage'];
-    const suggestions = popularDestinations
-      .filter((d) => d.tags.some((t) => tags.includes(t)) || tags.length === 0)
-      .slice(0, 5)
-      .map((d) => ({ ...d, reason: `Matches your interest in ${tags[0] || 'travel'}` }));
-
-    res.json({ recommendations: suggestions, source: 'rule-based' });
+    res.json(aiResult);
   } catch (err) {
     next(err);
   }
