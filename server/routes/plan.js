@@ -4,6 +4,20 @@ import * as travelAI from '../services/travelAI.js';
 import { numberParam, requireFields } from '../utils/request.js';
 
 const router = Router();
+const PLAN_TIMEOUT_MS = 12000;
+
+function withTimeout(promise, timeoutMs) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      setTimeout(() => {
+        const err = new Error('Planner provider timed out');
+        err.status = 504;
+        reject(err);
+      }, timeoutMs);
+    }),
+  ]);
+}
 
 router.post('/', async (req, res, next) => {
   try {
@@ -11,7 +25,16 @@ router.post('/', async (req, res, next) => {
     const { name, destination, totalBudget, from, userId, startDate, endDate } = req.body;
 
     const budget = numberParam(totalBudget, 'totalBudget');
-    const plan = await travelAI.planTrip({ name, destination, totalBudget: budget, from, startDate, endDate });
+    let plan;
+    try {
+      plan = await withTimeout(
+        travelAI.planTrip({ name, destination, totalBudget: budget, from, startDate, endDate }),
+        PLAN_TIMEOUT_MS
+      );
+    } catch (planErr) {
+      console.warn('Falling back to local itinerary shell:', planErr.message);
+      plan = travelAI.unavailablePlan({ name, destination, totalBudget: budget, from, startDate, endDate });
+    }
 
     if (userId) {
       const reminders = await travelAI.generateTripReminders({ destination, budget, name });

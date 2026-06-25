@@ -71,6 +71,14 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-25T16:33:14.033Z",
       "updatedAt": "2026-06-25T16:33:14.033Z"
+    },
+    {
+      "_id": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "name": "Ayush Raj",
+      "destination": "Jharkhand",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T19:35:07.949Z",
+      "updatedAt": "2026-06-25T19:35:07.949Z"
     }
   ],
   "journal": [],
@@ -88,6 +96,55 @@
     }
   ],
   "notifications": [
+    {
+      "_id": "8765c31e-4dfe-4f1d-a5a9-b6d053b40128",
+      "read": false,
+      "userId": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "title": "Final Day: Settle Bills",
+      "message": "On your last day, check all hotel bills and taxi fares. Keep some cash for the return journey from Ranchi. Don't forget local handicrafts for family.",
+      "type": "trip",
+      "createdAt": "2026-06-25T19:35:25.689Z"
+    },
+    {
+      "_id": "05b4761c-23c0-494b-ab00-283446d006dd",
+      "read": false,
+      "userId": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "title": "Carry Cash and ID Proof",
+      "message": "Many small eateries and local transport in Jharkhand accept only cash. Also keep a photocopy of your ID for hotel check-ins and forest entry.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-26T19:35:25.686Z",
+      "createdAt": "2026-06-25T19:35:25.686Z"
+    },
+    {
+      "_id": "ed08c70f-b7cb-4132-af13-571da033045d",
+      "read": false,
+      "userId": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "title": "Budget Check: 50% Spent",
+      "message": "You have a total budget of INR 50,000. Ensure you haven't spent more than INR 25,000 yet. Avoid unnecessary splurges on souvenirs.",
+      "type": "budget",
+      "scheduledAt": "2026-06-26T19:35:25.684Z",
+      "createdAt": "2026-06-25T19:35:25.684Z"
+    },
+    {
+      "_id": "9ecbe675-30cd-473a-b41c-1488b249790d",
+      "read": false,
+      "userId": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "title": "Pack Warm Clothing",
+      "message": "Netarhat can get chilly, even in summer. Pack a light jacket or sweater. Also carry comfortable shoes for hill walks.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-27T19:35:25.681Z",
+      "createdAt": "2026-06-25T19:35:25.681Z"
+    },
+    {
+      "_id": "f718fb6c-d3b7-4b4a-bc03-2b6d9446fdfe",
+      "read": false,
+      "userId": "810be83a-2045-4c85-ae3b-748a8ed65dd1",
+      "title": "Book Ranchi to Netarhat Bus",
+      "message": "Book a shared jeep or bus from Ranchi to Netarhat (approx INR 300-500) at least a week in advance, especially on weekends.",
+      "type": "trip",
+      "scheduledAt": "2026-07-02T19:35:25.677Z",
+      "createdAt": "2026-06-25T19:35:25.677Z"
+    },
     {
       "_id": "345d1a76-3d2d-4279-b6b7-b2f4d96feee8",
       "read": false,

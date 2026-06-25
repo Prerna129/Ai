@@ -73,7 +73,7 @@ function normalizeAgentPlan(plan, context) {
   };
 }
 
-function unavailablePlan({ name, destination, totalBudget, from, startDate, endDate }) {
+export function unavailablePlan({ name, destination, totalBudget, from, startDate, endDate }) {
   const budget = Number(totalBudget);
   return unavailable({
     traveler: name,

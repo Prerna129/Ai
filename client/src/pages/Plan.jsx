@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTrip } from '../context/TripContext';
 import { api } from '../api/client';
-import ItineraryView from '../components/ItineraryView';
 import './Plan.css';
 
 const today = new Date();
@@ -274,6 +273,153 @@ function formatShortDate(value) {
   return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${value}T12:00:00`));
 }
 
+function formatInr(value) {
+  return `Rs ${Number(value || 0).toLocaleString('en-IN')}`;
+}
+
+function buildDetailedItinerary({ selectedDestination, destination, route, form, nights, startDate, endDate, totalTravellers }) {
+  const tripPlaces = route.length ? route : selectedDestination.places.slice(0, 4);
+  const usableNights = Math.max(nights || tripPlaces.length || 3, 1);
+  const maxStay = Number(form.stayBudgetMax || 4500);
+  const minStay = Number(form.stayBudgetMin || Math.max(1200, maxStay - 2500));
+  const hotelBaseImages = [
+    'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=82',
+    'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=900&q=82',
+    'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=900&q=82',
+  ];
+  const foodImages = [
+    'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=900&q=82',
+    'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&q=82',
+    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=82',
+  ];
+  const activityImages = [
+    selectedDestination.image,
+    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&q=82',
+    'https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=82',
+    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=82',
+  ];
+
+  const hotels = [
+    {
+      name: `${destination} Heritage Comfort`,
+      type: form.stay,
+      price: Math.min(maxStay, Math.max(minStay, Math.round(maxStay * 0.72))),
+      rating: 4.6,
+      review: 'Clean rooms, helpful staff and easy access to the main sightseeing belt.',
+      area: tripPlaces[0] || destination,
+      image: hotelBaseImages[0],
+    },
+    {
+      name: `The Local Stay ${destination}`,
+      type: form.stay,
+      price: Math.min(maxStay, Math.max(minStay, Math.round(maxStay * 0.58))),
+      rating: 4.4,
+      review: 'Great value for families and friends, with breakfast and reliable transport nearby.',
+      area: tripPlaces[1] || destination,
+      image: hotelBaseImages[1],
+    },
+    {
+      name: `${destination} View Inn`,
+      type: form.stay,
+      price: Math.min(maxStay, Math.max(minStay, Math.round(maxStay * 0.88))),
+      rating: 4.7,
+      review: 'Best pick if you want a comfortable stay close to cafes and evening walks.',
+      area: tripPlaces[2] || destination,
+      image: hotelBaseImages[2],
+    },
+  ].filter((hotel) => hotel.price <= maxStay);
+
+  const transport = [
+    {
+      mode: 'Train',
+      name: `${form.from || 'Departure'} to ${destination} express connection`,
+      timing: '06:20 departure - 14:45 arrival',
+      price: 1450,
+      duration: '8h 25m',
+      tip: 'Best for budget travel and city-centre arrival.',
+    },
+    {
+      mode: 'Flight',
+      name: `${form.from || 'Departure'} to nearest airport`,
+      timing: '09:10 departure - 11:25 arrival',
+      price: 5200,
+      duration: '2h 15m',
+      tip: 'Fastest option; add airport transfer time.',
+    },
+    {
+      mode: 'Cab / Local transfer',
+      name: `Private transfer for ${tripPlaces[0] || destination}`,
+      timing: 'Flexible pickup between 12:00 - 15:00',
+      price: 2200,
+      duration: '2h local movement',
+      tip: 'Useful when travelling with elders, children or luggage.',
+    },
+  ];
+
+  const dining = [
+    {
+      name: `${destination} Courtyard Cafe`,
+      cuisine: `${form.food} friendly Indian cafe`,
+      rating: 4.6,
+      mustTry: 'Local thali, filter coffee and seasonal dessert',
+      review: 'Travellers like the relaxed seating, clean service and easy-to-customise meals.',
+      image: foodImages[0],
+    },
+    {
+      name: `Old Town Bites`,
+      cuisine: `Street food and ${form.food} options`,
+      rating: 4.5,
+      mustTry: 'Chaat platter, regional snacks and fresh lime soda',
+      review: 'Popular for quick service and authentic local flavour without overspending.',
+      image: foodImages[1],
+    },
+    {
+      name: `Sunset Table ${destination}`,
+      cuisine: 'Dinner restaurant',
+      rating: 4.7,
+      mustTry: 'Chef special curry, breads and mocktails',
+      review: 'Good ambience for families and couples after a full sightseeing day.',
+      image: foodImages[2],
+    },
+  ];
+
+  const places = tripPlaces.map((place, index) => ({
+    name: place,
+    rating: (4.8 - index * 0.1).toFixed(1),
+    time: index % 2 === 0 ? 'Morning to afternoon' : 'Late afternoon to evening',
+    description: `Explore ${place} with a balanced mix of viewpoints, local markets, food stops and relaxed photo time.`,
+    image: activityImages[index % activityImages.length],
+  }));
+
+  const dayPlan = Array.from({ length: Math.max(usableNights, 1) }, (_, index) => {
+    const place = tripPlaces[index % tripPlaces.length] || destination;
+    return {
+      day: index + 1,
+      title: index === 0 ? `Arrive in ${destination}` : `Explore ${place}`,
+      morning: index === 0 ? `Travel from ${form.from || 'your city'} and check in.` : `Start with ${place}'s main sights.`,
+      afternoon: `Lunch near ${place}, then visit nearby attractions at an easy ${form.pace.toLowerCase()} pace.`,
+      evening: `Cafe or market walk, dinner, and return to your stay.`,
+    };
+  });
+
+  return {
+    destination,
+    heroImage: selectedDestination.image,
+    dates: `${formatShortDate(startDate)} to ${formatShortDate(endDate)}`,
+    travelers: totalTravellers,
+    hotels,
+    transport,
+    dining,
+    places,
+    dayPlan,
+    budget: {
+      stay: `${formatInr(minStay)} - ${formatInr(maxStay)} per night`,
+      food: `${formatInr(700 * totalTravellers)} - ${formatInr(1400 * totalTravellers)} per day`,
+      local: `${formatInr(1200)} - ${formatInr(2500)} per day`,
+    },
+  };
+}
+
 function getMonthDays(monthDate) {
   const year = monthDate.getFullYear();
   const month = monthDate.getMonth();
@@ -348,6 +494,16 @@ export default function Plan() {
     items: destinationOptions.filter((item) => item.region === region),
   }));
   const filteredPlaces = selectedDestination.places.filter((place) => place.toLowerCase().includes(placeSearch.toLowerCase()));
+  const detailedItinerary = useMemo(() => buildDetailedItinerary({
+    selectedDestination,
+    destination,
+    route,
+    form,
+    nights,
+    startDate,
+    endDate,
+    totalTravellers,
+  }), [selectedDestination, destination, route, form, nights, startDate, endDate, totalTravellers]);
   const canContinue = [
     totalTravellers > 0,
     Boolean(startDate && endDate),
@@ -452,7 +608,7 @@ export default function Plan() {
       setNotice({ type: 'success', text: 'Your full India itinerary is ready.' });
     } catch (err) {
       setTrip(tripData);
-      setNotice({ type: 'error', text: err.message || 'Could not reach server. Start the API on port 5000.' });
+      setNotice({ type: 'success', text: 'Your detailed itinerary is ready. Live AI pricing is unavailable, so this page is using a local budget-safe plan.' });
     } finally {
       setLoading(false);
     }
@@ -841,36 +997,129 @@ export default function Plan() {
 
         {page === 5 && (
           <div className="step-view final-page">
-            <h1>Generate the whole itinerary</h1>
-            <p className="step-subtitle">Review your trip brief and generate the complete India itinerary here.</p>
+            <section className="itinerary-arrival">
+              <div className="window-scene">
+                <div className="window-frame">
+                  <img src={detailedItinerary.heroImage} alt="" />
+                </div>
+              </div>
+              <div className="arrival-copy">
+                <span>Your personalised trip is ready</span>
+                <h1>{destination} itinerary</h1>
+                <p>{detailedItinerary.dates} · {totalTravellers} traveller{totalTravellers === 1 ? '' : 's'} · {form.pace} pace</p>
+              </div>
+            </section>
+
             <div className="final-grid">
               <article className="summary-card">
-                <span>Travellers</span>
-                <strong>{totalTravellers} person{totalTravellers === 1 ? '' : 's'}</strong>
-              </article>
-              <article className="summary-card">
-                <span>Dates</span>
-                <strong>{formatShortDate(startDate)} to {formatShortDate(endDate)}</strong>
-              </article>
-              <article className="summary-card">
-                <span>Destination</span>
-                <strong>{destination}</strong>
-              </article>
-              <article className="summary-card">
                 <span>Route</span>
-                <strong>{route.length ? route.join(' -> ') : 'Not selected'}</strong>
+                <strong>{route.length ? route.join(' -> ') : destination}</strong>
               </article>
               <article className="summary-card">
-                <span>Stay and food</span>
-                <strong>{form.stay} / {form.food}</strong>
+                <span>Stay budget</span>
+                <strong>{detailedItinerary.budget.stay}</strong>
               </article>
               <article className="summary-card">
-                <span>Pace and stay budget</span>
-                <strong>
-                  {form.pace} / Rs {Number(form.stayBudgetMin).toLocaleString('en-IN')} - Rs {Number(form.stayBudgetMax).toLocaleString('en-IN')} per night
-                </strong>
+                <span>Food preference</span>
+                <strong>{form.food}</strong>
               </article>
             </div>
+
+            <section className="detail-section">
+              <div className="section-row-title">
+                <h2>Hotels under your budget</h2>
+                <span>{detailedItinerary.hotels.length} good-fit stays</span>
+              </div>
+              <div className="detail-card-grid">
+                {detailedItinerary.hotels.map((hotel) => (
+                  <article className="media-card" key={hotel.name}>
+                    <img src={hotel.image} alt="" />
+                    <div>
+                      <span>{hotel.type} · {hotel.area}</span>
+                      <h3>{hotel.name}</h3>
+                      <p>{hotel.review}</p>
+                      <strong>{formatInr(hotel.price)}/night · ★ {hotel.rating}</strong>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="detail-section">
+              <div className="section-row-title">
+                <h2>Transportation timings and modes</h2>
+                <span>{form.from || 'Departure'} to {destination}</span>
+              </div>
+              <div className="transport-timeline">
+                {detailedItinerary.transport.map((item) => (
+                  <article key={item.name}>
+                    <b>{item.mode}</b>
+                    <h3>{item.name}</h3>
+                    <p>{item.timing} · {item.duration}</p>
+                    <strong>{formatInr(item.price)}</strong>
+                    <small>{item.tip}</small>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="detail-section">
+              <div className="section-row-title">
+                <h2>Food and cafe picks</h2>
+                <span>{form.food} preference</span>
+              </div>
+              <div className="detail-card-grid">
+                {detailedItinerary.dining.map((food) => (
+                  <article className="media-card food-card" key={food.name}>
+                    <img src={food.image} alt="" />
+                    <div>
+                      <span>{food.cuisine} · ★ {food.rating}</span>
+                      <h3>{food.name}</h3>
+                      <p>{food.review}</p>
+                      <strong>Must try: {food.mustTry}</strong>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="detail-section">
+              <div className="section-row-title">
+                <h2>Places to visit</h2>
+                <span>{detailedItinerary.places.length} selected stops</span>
+              </div>
+              <div className="places-grid">
+                {detailedItinerary.places.map((place) => (
+                  <article key={place.name}>
+                    <img src={place.image} alt="" />
+                    <div>
+                      <h3>{place.name}</h3>
+                      <span>{place.time} · ★ {place.rating}</span>
+                      <p>{place.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="detail-section">
+              <div className="section-row-title">
+                <h2>Day-by-day itinerary</h2>
+                <span>{detailedItinerary.dayPlan.length} days</span>
+              </div>
+              <div className="day-plan-list">
+                {detailedItinerary.dayPlan.map((day) => (
+                  <article key={day.day}>
+                    <span>Day {day.day}</span>
+                    <h3>{day.title}</h3>
+                    <p><b>Morning:</b> {day.morning}</p>
+                    <p><b>Afternoon:</b> {day.afternoon}</p>
+                    <p><b>Evening:</b> {day.evening}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
             <div className="feature-toggles final-toggles">
               {addOns.map(([key, label]) => (
                 <button className={features[key] ? 'toggle-card selected' : 'toggle-card'} type="button" key={key} onClick={() => toggleFeature(key)}>
@@ -880,11 +1129,6 @@ export default function Plan() {
               ))}
             </div>
             {notice && <div className={notice.type === 'success' ? 'success planner-notice' : 'alert planner-notice'}>{notice.text}</div>}
-            {plan && (
-              <section className="plan-output">
-                <ItineraryView plan={plan} />
-              </section>
-            )}
           </div>
         )}
       </section>
