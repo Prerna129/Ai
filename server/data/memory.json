@@ -15,11 +15,275 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-15T19:01:19.240Z",
       "updatedAt": "2026-06-15T19:01:19.240Z"
+    },
+    {
+      "_id": "55c23316-cbc8-4a49-80f3-14974f54aa92",
+      "name": "Ayush Raj",
+      "destination": "New Delhi",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T13:48:48.925Z",
+      "updatedAt": "2026-06-25T13:48:48.925Z"
+    },
+    {
+      "_id": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "name": "Ayush Raj",
+      "destination": "New Delhi",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T13:48:56.067Z",
+      "updatedAt": "2026-06-25T13:48:56.068Z"
+    },
+    {
+      "_id": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "name": "Ayush Raj",
+      "destination": "New Delhi",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T14:36:03.377Z",
+      "updatedAt": "2026-06-25T14:36:03.377Z"
+    },
+    {
+      "_id": "1e925bd7-6c75-45bd-8eaa-f5730c89a2bb",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T15:20:39.745Z",
+      "updatedAt": "2026-06-25T15:20:39.745Z"
+    },
+    {
+      "_id": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T15:20:46.782Z",
+      "updatedAt": "2026-06-25T15:20:46.783Z"
+    },
+    {
+      "_id": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T16:31:05.728Z",
+      "updatedAt": "2026-06-25T16:31:05.728Z"
+    },
+    {
+      "_id": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T16:33:14.033Z",
+      "updatedAt": "2026-06-25T16:33:14.033Z"
     }
   ],
   "journal": [],
-  "budgets": [],
+  "budgets": [
+    {
+      "_id": "5baef152-1c05-48b2-994b-5e5f120ab586",
+      "expenses": [],
+      "alertThreshold": 0.9,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "tripName": "New Delhi",
+      "totalBudget": 50000,
+      "dailyBudget": 7142,
+      "createdAt": "2026-06-25T14:35:11.159Z",
+      "updatedAt": "2026-06-25T14:35:11.159Z"
+    }
+  ],
   "notifications": [
+    {
+      "_id": "d4cd8c1f-13f9-4521-bb32-02d36cf56cbb",
+      "read": false,
+      "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "title": "Explore local culture",
+      "message": "Visit Panaji for Portuguese architecture, Anjuna for flea market (Wednesdays), and Calangute for beach shacks. Respect local customs.",
+      "type": "trip",
+      "createdAt": "2026-06-25T16:31:39.572Z"
+    },
+    {
+      "_id": "9419d359-7b75-4735-af99-a9103e5fd412",
+      "read": false,
+      "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "title": "Cash for markets",
+      "message": "Carry cash for local markets and small eateries; many places don't accept cards. ATMs are available but may have limits.",
+      "type": "budget",
+      "scheduledAt": "2026-06-26T16:31:39.568Z",
+      "createdAt": "2026-06-25T16:31:39.568Z"
+    },
+    {
+      "_id": "5d95fb9d-5fca-4d3b-96fa-5ce559b7c0c0",
+      "read": false,
+      "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "title": "Budget check",
+      "message": "Your total budget is INR 50,000. Plan accommodation, food, and activities to stay within limit. Consider hostels or budget hotels.",
+      "type": "budget",
+      "scheduledAt": "2026-07-02T16:31:39.564Z",
+      "createdAt": "2026-06-25T16:31:39.564Z"
+    },
+    {
+      "_id": "eccbab7c-b9f2-48e9-9a9f-ffac5fd029b6",
+      "read": false,
+      "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "title": "Pack essentials",
+      "message": "Pack light cotton clothes, swimwear, sunscreen, hat, and insect repellent. Goa is warm year-round.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-28T16:31:39.560Z",
+      "createdAt": "2026-06-25T16:31:39.561Z"
+    },
+    {
+      "_id": "1b6bbd0e-a59a-407f-a449-ba8a359d1c8c",
+      "read": false,
+      "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
+      "title": "Book transportation",
+      "message": "Book your train or flight to Goa in advance to secure lower fares.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-09T16:31:39.556Z",
+      "createdAt": "2026-06-25T16:31:39.556Z"
+    },
+    {
+      "_id": "dfc86fe6-6470-4397-9771-19340857a2b4",
+      "read": false,
+      "userId": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "title": "Respect Local Customs",
+      "message": "Remove shoes before entering temples and homes. Avoid public displays of affection. Ask permission before photographing locals. Bargain politely at bazaars.",
+      "type": "reminder",
+      "createdAt": "2026-06-25T15:21:44.616Z"
+    },
+    {
+      "_id": "187d086c-954c-40eb-94d0-a54685b4bc13",
+      "read": false,
+      "userId": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "title": "Pre-book Pushkar Camel Fair Activities",
+      "message": "If visiting during Pushkar Camel Fair (Nov), book a guided tour and jeep safari in advance. Otherwise, plan for a peaceful day at the ghats and Brahma Temple.",
+      "type": "trip",
+      "scheduledAt": "2026-06-27T15:21:44.614Z",
+      "createdAt": "2026-06-25T15:21:44.614Z"
+    },
+    {
+      "_id": "a3000ca8-d316-42b3-95e4-eb7fe1e567ce",
+      "read": false,
+      "userId": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "title": "Pack Smart for Rajasthan",
+      "message": "Pack light cotton clothes, sunscreen, sunglasses, a hat, and a reusable water bottle. It will be hot. Also carry modest clothing for temples (cover shoulders/knees).",
+      "type": "reminder",
+      "scheduledAt": "2026-06-26T15:21:44.612Z",
+      "createdAt": "2026-06-25T15:21:44.613Z"
+    },
+    {
+      "_id": "8f9777d2-bf57-4b3c-b00a-9a0380880e83",
+      "read": false,
+      "userId": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "title": "Budget Check: Total INR 50000",
+      "message": "Your budget is tight. Allocate ~INR 10000 for transport, ~INR 15000 for hotels (budget options), ~INR 10000 for food, ~INR 5000 for entry fees, and keep INR 10000 for emergencies/shopping.",
+      "type": "budget",
+      "scheduledAt": "2026-06-28T15:21:44.610Z",
+      "createdAt": "2026-06-25T15:21:44.610Z"
+    },
+    {
+      "_id": "ec5014c8-b553-456f-8392-9b6a8ac2ffc6",
+      "read": false,
+      "userId": "dcbc0fa0-d48d-42d7-aeaa-6396d2a8524e",
+      "title": "Book Intercity Transport",
+      "message": "Book trains or buses between Jaipur, Pushkar, and Jodhpur in advance to save costs. Consider overnight buses to save on accommodation.",
+      "type": "trip",
+      "scheduledAt": "2026-07-02T15:21:44.607Z",
+      "createdAt": "2026-06-25T15:21:44.607Z"
+    },
+    {
+      "_id": "3b354de6-5fc7-43fb-8ed9-da22c6551079",
+      "read": false,
+      "userId": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "title": "Try local street food safely",
+      "message": "Delhi is famous for chaat and parathas. Eat at popular, hygienic stalls. Avoid tap water; stick to bottled or filtered water.",
+      "type": "trip",
+      "createdAt": "2026-06-25T14:36:50.873Z"
+    },
+    {
+      "_id": "54473189-bfee-444e-a4ec-23c72682cf50",
+      "read": false,
+      "userId": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "title": "Monitor your budget",
+      "message": "Total budget ₹50,000. Allocate: travel (₹13k), accommodation (₹15k), food (₹7k), sightseeing (₹8k), shopping (₹4k), misc (₹3k). Track expenses daily.",
+      "type": "budget",
+      "scheduledAt": "2026-06-30T14:36:50.870Z",
+      "createdAt": "2026-06-25T14:36:50.870Z"
+    },
+    {
+      "_id": "cfd25786-e581-4908-91d2-c584d9f1f5bf",
+      "read": false,
+      "userId": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "title": "Keep cash for local transport",
+      "message": "Auto-rickshaws and small vendors often prefer cash. Keep small denominations handy. Use metro for long distances.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-26T14:36:50.868Z",
+      "createdAt": "2026-06-25T14:36:50.868Z"
+    },
+    {
+      "_id": "e288e41e-487c-498f-bd3a-c5abb0a99331",
+      "read": false,
+      "userId": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "title": "Pack light and smart",
+      "message": "Delhi has variable weather. Check forecast and pack accordingly. Light cotton for summer, layers for winter. Don't forget a reusable water bottle.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-28T14:36:50.866Z",
+      "createdAt": "2026-06-25T14:36:50.866Z"
+    },
+    {
+      "_id": "71af6914-d55d-4032-8931-e7923b2ff20d",
+      "read": false,
+      "userId": "387a0bf7-39f2-4814-aff5-f8def870d6e9",
+      "title": "Book train or flight tickets",
+      "message": "Book your tickets to New Delhi early to get the best rates. Advance booking can save up to 30%.",
+      "type": "trip",
+      "scheduledAt": "2026-07-25T14:36:50.863Z",
+      "createdAt": "2026-06-25T14:36:50.863Z"
+    },
+    {
+      "_id": "719a37c4-3a54-4964-b85b-ad432ff10515",
+      "read": false,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "title": "Visit major attractions early",
+      "message": "To avoid crowds and heat, plan to visit Red Fort, Qutub Minar, and India Gate early in the morning (before 9 AM).",
+      "type": "trip",
+      "createdAt": "2026-06-25T13:49:40.699Z"
+    },
+    {
+      "_id": "5e71d2e3-389c-4d58-8c04-28bbfd231c63",
+      "read": false,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "title": "Carry cash and digital payment options",
+      "message": "While UPI (like Google Pay, PhonePe) is widely accepted, keep some cash for small vendors, auto rickshaws, and street food.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-26T13:49:40.699Z",
+      "createdAt": "2026-06-25T13:49:40.699Z"
+    },
+    {
+      "_id": "e0cb5d09-c166-4768-b6e6-4c364dee8acf",
+      "read": false,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "title": "Set a daily spending limit",
+      "message": "With a total budget of INR 50,000, plan to spend no more than INR 2,000–3,000 per day on food, local travel, and sightseeing.",
+      "type": "budget",
+      "scheduledAt": "2026-06-26T13:49:40.698Z",
+      "createdAt": "2026-06-25T13:49:40.698Z"
+    },
+    {
+      "_id": "9832b8ef-e8b6-41a7-b439-6c36a19c5786",
+      "read": false,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "title": "Check weather and pack accordingly",
+      "message": "Delhi's weather can be extreme. Pack light cotton clothes for summer, warm layers for winter, and always carry a water bottle.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-28T13:49:40.697Z",
+      "createdAt": "2026-06-25T13:49:40.697Z"
+    },
+    {
+      "_id": "7636b770-0815-4a9a-869a-ed1a15c863be",
+      "read": false,
+      "userId": "cffc5f9c-e9bf-4985-9934-9bd1af4e36ff",
+      "title": "Book transportation early",
+      "message": "To save money, book your train or flight to New Delhi well in advance. Advance booking can cut costs by up to 30%.",
+      "type": "budget",
+      "scheduledAt": "2026-07-09T13:49:40.694Z",
+      "createdAt": "2026-06-25T13:49:40.695Z"
+    },
     {
       "_id": "6b6efcab-32b3-4836-b42a-87157b279961",
       "read": false,
