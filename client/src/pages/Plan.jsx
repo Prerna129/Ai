@@ -7,6 +7,13 @@ import './Plan.css';
 
 const today = new Date();
 const progressSteps = ['Who', 'When', 'Where', 'How'];
+const defaultRegionImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=78';
+const regionFallbackImages = {
+  'North India': 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=700&q=78',
+  'South India': 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=700&q=78',
+  'East India': 'https://images.unsplash.com/photo-1625826417035-8a363facffd1?w=700&q=78',
+  'West India': 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=700&q=78',
+};
 
 const destinations = [
   {
@@ -91,6 +98,50 @@ const destinations = [
   },
 ];
 
+const indianRegions = [
+  ['Andhra Pradesh', 'South India', 'AP', 'Amaravati', 'Visakhapatnam', 'Vijayawada', 'Tirupati'],
+  ['Arunachal Pradesh', 'East India', 'AR', 'Itanagar', 'Tawang', 'Ziro', 'Bomdila'],
+  ['Assam', 'East India', 'AS', 'Guwahati', 'Kaziranga', 'Majuli', 'Sivasagar'],
+  ['Bihar', 'East India', 'BR', 'Patna', 'Bodh Gaya', 'Nalanda', 'Rajgir'],
+  ['Chhattisgarh', 'East India', 'CT', 'Raipur', 'Bastar', 'Chitrakote Falls', 'Sirpur'],
+  ['Gujarat', 'West India', 'GJ', 'Ahmedabad', 'Kutch', 'Dwarka', 'Gir'],
+  ['Haryana', 'North India', 'HR', 'Gurugram', 'Kurukshetra', 'Panchkula', 'Sultanpur'],
+  ['Jharkhand', 'East India', 'JH', 'Ranchi', 'Netarhat', 'Jamshedpur', 'Deoghar'],
+  ['Karnataka', 'South India', 'KA', 'Bengaluru', 'Mysuru', 'Hampi', 'Coorg'],
+  ['Madhya Pradesh', 'North India', 'MP', 'Bhopal', 'Khajuraho', 'Orchha', 'Kanha'],
+  ['Manipur', 'East India', 'MN', 'Imphal', 'Loktak Lake', 'Ukhrul', 'Moirang'],
+  ['Mizoram', 'East India', 'MZ', 'Aizawl', 'Champhai', 'Lunglei', 'Reiek'],
+  ['Nagaland', 'East India', 'NL', 'Kohima', 'Dimapur', 'Mokokchung', 'Dzukou Valley'],
+  ['Odisha', 'East India', 'OR', 'Bhubaneswar', 'Puri', 'Konark', 'Chilika'],
+  ['Punjab', 'North India', 'PB', 'Amritsar', 'Chandigarh', 'Patiala', 'Anandpur Sahib'],
+  ['Sikkim', 'East India', 'SK', 'Gangtok', 'Pelling', 'Lachung', 'Ravangla'],
+  ['Telangana', 'South India', 'TG', 'Hyderabad', 'Warangal', 'Nagarjuna Sagar', 'Nizamabad'],
+  ['Tripura', 'East India', 'TR', 'Agartala', 'Unakoti', 'Udaipur', 'Neermahal'],
+  ['Uttar Pradesh', 'North India', 'UP', 'Lucknow', 'Agra', 'Varanasi', 'Ayodhya'],
+  ['West Bengal', 'East India', 'WB', 'Kolkata', 'Darjeeling', 'Sundarbans', 'Digha'],
+  ['Andaman and Nicobar Islands', 'South India', 'AN', 'Port Blair', 'Havelock Island', 'Neil Island', 'Ross Island'],
+  ['Chandigarh', 'North India', 'CH', 'Chandigarh', 'Rock Garden', 'Sukhna Lake', 'Rose Garden'],
+  ['Dadra and Nagar Haveli and Daman and Diu', 'West India', 'DN', 'Daman', 'Diu', 'Silvassa', 'Devka Beach'],
+  ['Delhi', 'North India', 'DL', 'New Delhi', 'Old Delhi', 'Qutub Minar', 'India Gate'],
+  ['Jammu and Kashmir', 'North India', 'JK', 'Srinagar', 'Gulmarg', 'Pahalgam', 'Jammu'],
+  ['Lakshadweep', 'South India', 'LD', 'Kavaratti', 'Agatti', 'Bangaram', 'Minicoy'],
+  ['Puducherry', 'South India', 'PY', 'Puducherry', 'Auroville', 'Promenade Beach', 'Karaikal'],
+];
+
+const destinationOptions = [
+  ...destinations,
+  ...indianRegions
+    .filter(([name]) => !destinations.some((destination) => destination.name === name))
+    .map(([name, region, flag, ...places]) => ({
+      name,
+      region,
+      flag,
+      badge: 'India',
+      image: regionFallbackImages[region] || defaultRegionImage,
+      places,
+    })),
+];
+
 const travellerTypes = [
   {
     key: 'adults',
@@ -114,18 +165,92 @@ const travellerTypes = [
     key: 'elders',
     label: 'Elders',
     age: '60+ years old',
-    image: 'https://images.unsplash.com/photo-1581579438747-104c53d7fbc4?w=160&q=80',
+    image: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=160&q=80',
   },
 ];
 
-const occasions = ['Birthday', 'Anniversary', 'Honeymoon', 'Bachelorette/Bachelor Trip'];
-const stayTypes = ['Hotels', 'Apartments', 'Hostels', 'Unique Stays'];
-const paceTypes = [
-  { key: 'Relaxed', title: 'Relaxed', detail: 'More downtime, 1-2 activities' },
-  { key: 'Balanced', title: 'Balanced', detail: 'Mix of exploring and rest' },
-  { key: 'Fully Packed', title: 'Fully Packed', detail: 'See as much as possible per day' },
+const occasions = [
+  {
+    label: 'Birthday',
+    image: 'https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=120&q=80',
+  },
+  {
+    label: 'Anniversary',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=120&q=80',
+  },
+  {
+    label: 'Honeymoon',
+    image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=120&q=80',
+  },
+  {
+    label: 'Workation',
+    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=120&q=80',
+  },
+  {
+    label: 'Bachelorette/Bachelor Trip',
+    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=120&q=80',
+  },
 ];
-const foodTypes = ['Non-veg', 'Veg', 'Egg', 'Jain', 'Vegan'];
+const stayTypes = [
+  {
+    label: 'Hotels',
+    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=140&q=80',
+  },
+  {
+    label: 'Apartments',
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=140&q=80',
+  },
+  {
+    label: 'Hostels',
+    image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=140&q=80',
+  },
+  {
+    label: 'Unique Stays',
+    image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=140&q=80',
+  },
+];
+const paceTypes = [
+  {
+    key: 'Relaxed',
+    title: 'Relaxed',
+    detail: 'More downtime, 1-2 activities',
+    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=180&q=80',
+  },
+  {
+    key: 'Balanced',
+    title: 'Balanced',
+    detail: 'Mix of exploring and rest',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=180&q=80',
+  },
+  {
+    key: 'Fully Packed',
+    title: 'Fully Packed',
+    detail: 'See as much as possible per day',
+    image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=180&q=80',
+  },
+];
+const foodTypes = [
+  {
+    label: 'Non-veg',
+    image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=120&q=80',
+  },
+  {
+    label: 'Veg',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=120&q=80',
+  },
+  {
+    label: 'Egg',
+    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=120&q=80',
+  },
+  {
+    label: 'Jain',
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=120&q=80',
+  },
+  {
+    label: 'Vegan',
+    image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=120&q=80',
+  },
+];
 const addOns = [
   ['stays', 'Handpicked stays'],
   ['transport', 'Transport options'],
@@ -187,6 +312,8 @@ export default function Plan() {
     name: trip?.name || '',
     from: trip?.from || '',
     totalBudget: trip?.totalBudget || '',
+    stayBudgetMin: trip?.stayBudgetMin || 2700,
+    stayBudgetMax: trip?.stayBudgetMax || 15000,
     stay: trip?.stay || 'Hotels',
     pace: trip?.pace || 'Balanced',
     food: trip?.food || 'Veg',
@@ -207,7 +334,7 @@ export default function Plan() {
 
   const totalTravellers = Object.values(travellers).reduce((sum, value) => sum + value, 0);
   const activeProgress = getProgressIndex(page);
-  const selectedDestination = destinations.find((item) => item.name === destination) || destinations[0];
+  const selectedDestination = destinationOptions.find((item) => item.name === destination) || destinations[0];
   const nextMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
   const nights = useMemo(() => {
     if (!startDate || !endDate) return 0;
@@ -215,10 +342,10 @@ export default function Plan() {
     return Math.max(0, Math.round(diff / 86400000));
   }, [startDate, endDate]);
   const assignedNights = route.reduce((sum, place) => sum + (routeNights[place] || 0), 0);
-  const filteredDestinations = destinations.filter((item) => item.name.toLowerCase().includes(destinationSearch.toLowerCase()));
+  const filteredDestinations = destinationOptions.filter((item) => item.name.toLowerCase().includes(destinationSearch.toLowerCase()));
   const groupedDestinations = ['North India', 'South India', 'East India', 'West India'].map((region) => ({
     region,
-    items: destinations.filter((item) => item.region === region),
+    items: destinationOptions.filter((item) => item.region === region),
   }));
   const filteredPlaces = selectedDestination.places.filter((place) => place.toLowerCase().includes(placeSearch.toLowerCase()));
   const canContinue = [
@@ -226,8 +353,8 @@ export default function Plan() {
     Boolean(startDate && endDate),
     Boolean(destination),
     Boolean(form.from && route.length > 0),
-    Boolean(form.totalBudget),
-    Boolean(form.from && form.totalBudget),
+    Boolean(form.stay && form.stayBudgetMax),
+    Boolean(form.from && form.stayBudgetMax),
   ][page];
 
   const updateTraveller = (key, delta) => {
@@ -278,10 +405,11 @@ export default function Plan() {
   const submitPlan = async () => {
     setNotice(null);
     setLoading(true);
+    const estimatedBudget = Number(form.totalBudget || form.stayBudgetMax * Math.max(nights || 1, 1));
     const tripData = {
       name: form.name || 'Traveller',
       destination,
-      totalBudget: Number(form.totalBudget),
+      totalBudget: estimatedBudget,
       from: form.from,
       startDate,
       endDate,
@@ -292,6 +420,8 @@ export default function Plan() {
       routeNights,
       pace: form.pace,
       stay: form.stay,
+      stayBudgetMin: Number(form.stayBudgetMin),
+      stayBudgetMax: Number(form.stayBudgetMax),
       food: form.food,
       features,
       aiRoute,
@@ -362,7 +492,7 @@ export default function Plan() {
       <section className="planner-header">
         <button className="planner-brand" type="button" onClick={() => navigate('/')}>
           <span aria-hidden="true">◇</span>
-          <strong>Rimigo</strong>
+          <strong>Bharat Yatra</strong>
         </button>
         <div className="planner-progress">
           <p>Planning your trip</p>
@@ -430,12 +560,13 @@ export default function Plan() {
               <div className="chip-row">
                 {occasions.map((item) => (
                   <button
-                    className={occasion === item ? 'choice-chip selected' : 'choice-chip'}
+                    className={occasion === item.label ? 'choice-chip selected' : 'choice-chip'}
                     type="button"
-                    key={item}
-                    onClick={() => setOccasion(occasion === item ? '' : item)}
+                    key={item.label}
+                    onClick={() => setOccasion(occasion === item.label ? '' : item.label)}
                   >
-                    {item}
+                    <img className="occasion-icon" src={item.image} alt="" />
+                    {item.label}
                   </button>
                 ))}
               </div>
@@ -484,7 +615,26 @@ export default function Plan() {
             <p className="step-subtitle">Select the Indian place you plan to visit</p>
             <label className="search-box">
               <span>Search</span>
-              <input value={destinationSearch} onChange={(event) => setDestinationSearch(event.target.value)} placeholder="Search place in India" />
+              <input
+                list="india-region-options"
+                value={destinationSearch}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setDestinationSearch(value);
+                  const match = destinationOptions.find((item) => item.name.toLowerCase() === value.toLowerCase());
+                  if (match) {
+                    setDestination(match.name);
+                    setRoute([]);
+                    setRouteNights({});
+                  }
+                }}
+                placeholder="Choose any Indian state or union territory"
+              />
+              <datalist id="india-region-options">
+                {destinationOptions.map((item) => (
+                  <option key={item.name} value={item.name} />
+                ))}
+              </datalist>
             </label>
             <div className="divider-title"><span>POPULAR DESTINATIONS</span></div>
             <div className="destination-grid">
@@ -522,8 +672,9 @@ export default function Plan() {
                           setRouteNights({});
                         }}
                       >
+                        <img className="region-thumb" src={item.image} alt="" />
                         <span>{item.flag}</span>
-                        {item.name}
+                        <strong>{item.name}</strong>
                         {destination === item.name && <b>✓</b>}
                       </button>
                     ))}
@@ -605,17 +756,64 @@ export default function Plan() {
               <h2>What kind of stays do you prefer?</h2>
               <div className="chip-row">
                 {stayTypes.map((item) => (
-                  <button className={form.stay === item ? 'choice-chip selected' : 'choice-chip'} type="button" key={item} onClick={() => setForm({ ...form, stay: item })}>
-                    {item}
+                  <button
+                    className={form.stay === item.label ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
+                    type="button"
+                    key={item.label}
+                    onClick={() => setForm({ ...form, stay: item.label })}
+                  >
+                    <img className="preference-icon" src={item.image} alt="" />
+                    {item.label}
                   </button>
                 ))}
               </div>
+              {form.stay && (
+                <div className="stay-budget-card">
+                  <div className="budget-head">
+                    <h3>What's your budget per night?</h3>
+                    <strong>
+                      Rs {Number(form.stayBudgetMin).toLocaleString('en-IN')} - Rs {Number(form.stayBudgetMax).toLocaleString('en-IN')}
+                    </strong>
+                  </div>
+                  <div className="budget-slider-wrap">
+                    <span className="rupee-badge">Rs</span>
+                    <input
+                      type="range"
+                      min="800"
+                      max="25000"
+                      step="100"
+                      value={form.stayBudgetMin}
+                      onChange={(event) => {
+                        const value = Math.min(Number(event.target.value), Number(form.stayBudgetMax) - 500);
+                        setForm({ ...form, stayBudgetMin: value });
+                      }}
+                    />
+                    <input
+                      type="range"
+                      min="800"
+                      max="25000"
+                      step="100"
+                      value={form.stayBudgetMax}
+                      onChange={(event) => {
+                        const value = Math.max(Number(event.target.value), Number(form.stayBudgetMin) + 500);
+                        setForm({ ...form, stayBudgetMax: value });
+                      }}
+                    />
+                  </div>
+                  <div className="budget-labels">
+                    <span>Economy</span>
+                    <span>Mid-range</span>
+                    <span>Luxury</span>
+                  </div>
+                </div>
+              )}
             </section>
             <section className="preference-section">
               <h2>Set your pace</h2>
               <div className="pace-grid">
                 {paceTypes.map((item) => (
                   <button className={form.pace === item.key ? 'pace-card selected' : 'pace-card'} type="button" key={item.key} onClick={() => setForm({ ...form, pace: item.key })}>
+                    <img className="pace-icon" src={item.image} alt="" />
                     <strong>{item.title}</strong>
                     <span>{item.detail}</span>
                   </button>
@@ -626,28 +824,17 @@ export default function Plan() {
               <h2>Dietary preferences</h2>
               <div className="chip-row">
                 {foodTypes.map((item) => (
-                  <button className={form.food === item ? 'choice-chip selected' : 'choice-chip'} type="button" key={item} onClick={() => setForm({ ...form, food: item })}>
-                    {item}
+                  <button
+                    className={form.food === item.label ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
+                    type="button"
+                    key={item.label}
+                    onClick={() => setForm({ ...form, food: item.label })}
+                  >
+                    <img className="preference-icon" src={item.image} alt="" />
+                    {item.label}
                   </button>
                 ))}
               </div>
-            </section>
-            <section className="preference-section basics-grid">
-              <label className="field-card">
-                <span>Your name</span>
-                <input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Optional" />
-              </label>
-              <label className="field-card">
-                <span>Total budget *</span>
-                <input
-                  type="number"
-                  min="1000"
-                  step="500"
-                  value={form.totalBudget}
-                  onChange={(event) => setForm({ ...form, totalBudget: event.target.value })}
-                  placeholder="Rs"
-                />
-              </label>
             </section>
           </div>
         )}
@@ -678,8 +865,10 @@ export default function Plan() {
                 <strong>{form.stay} / {form.food}</strong>
               </article>
               <article className="summary-card">
-                <span>Pace and budget</span>
-                <strong>{form.pace} / Rs {Number(form.totalBudget || 0).toLocaleString('en-IN')}</strong>
+                <span>Pace and stay budget</span>
+                <strong>
+                  {form.pace} / Rs {Number(form.stayBudgetMin).toLocaleString('en-IN')} - Rs {Number(form.stayBudgetMax).toLocaleString('en-IN')} per night
+                </strong>
               </article>
             </div>
             <div className="feature-toggles final-toggles">

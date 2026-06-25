@@ -59,41 +59,6 @@
   font-size: 0.72rem;
 }
 
-.top-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  flex: 1;
-}
-
-.top-link {
-  color: var(--soft-ink);
-  font-size: 0.94rem;
-  font-weight: 650;
-  padding: 0.55rem 0.8rem;
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.top-link:hover,
-.top-link.active {
-  color: var(--brand);
-  background: var(--brand-wash);
-  text-decoration: none;
-}
-
-.trip-pill {
-  background: #f5f1ff;
-  border: 1px solid #dfd4ff;
-  color: var(--brand-dark);
-  padding: 0.55rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -156,22 +121,6 @@
   .header {
     align-items: flex-start;
     flex-wrap: wrap;
-  }
-
-  .top-nav {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 0.1rem;
-  }
-
-  .top-link {
-    white-space: nowrap;
-  }
-
-  .trip-pill {
-    display: none;
   }
 
   .header-actions {
