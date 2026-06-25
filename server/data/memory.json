@@ -79,6 +79,14 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-25T19:35:07.949Z",
       "updatedAt": "2026-06-25T19:35:07.949Z"
+    },
+    {
+      "_id": "6650cf38-682d-4ba3-b23d-c8fa36779a89",
+      "name": "Ayush Raj",
+      "destination": "Jharkhand",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T19:50:54.751Z",
+      "updatedAt": "2026-06-25T19:50:54.751Z"
     }
   ],
   "journal": [],

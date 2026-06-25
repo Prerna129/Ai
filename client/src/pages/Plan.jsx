@@ -293,10 +293,10 @@ function buildDetailedItinerary({ selectedDestination, destination, route, form,
     'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=82',
   ];
   const activityImages = [
-    selectedDestination.image,
-    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=900&q=82',
-    'https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=82',
+    selectedDestination.image || 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=82',
     'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=82',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=82',
+    'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=82',
   ];
 
   const hotels = [
@@ -998,11 +998,6 @@ export default function Plan() {
         {page === 5 && (
           <div className="step-view final-page">
             <section className="itinerary-arrival">
-              <div className="window-scene">
-                <div className="window-frame">
-                  <img src={detailedItinerary.heroImage} alt="" />
-                </div>
-              </div>
               <div className="arrival-copy">
                 <span>Your personalised trip is ready</span>
                 <h1>{destination} itinerary</h1>
