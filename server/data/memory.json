@@ -89,6 +89,54 @@
   ],
   "notifications": [
     {
+      "_id": "345d1a76-3d2d-4279-b6b7-b2f4d96feee8",
+      "read": false,
+      "userId": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "title": "Respect local culture and rules",
+      "message": "Goa has strict beach rules: no littering, no loud music after 10 PM, no public drinking (except licensed shacks). Also, avoid buying alcohol from unlicensed vendors—stick to MRP shops.",
+      "type": "trip",
+      "createdAt": "2026-06-25T16:34:01.881Z"
+    },
+    {
+      "_id": "0d3107e1-4b91-4dd3-a777-d95102e3d8e1",
+      "read": false,
+      "userId": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "title": "Allocate daily budget wisely",
+      "message": "With ₹50,000 for 5 days: spend ~₹15,000 on stay, ₹10,000 on food, ₹8,000 on local travel, ₹5,000 on activities, ₹5,000 on shopping, and keep ₹7,000 as emergency. Use digital payments to track.",
+      "type": "budget",
+      "createdAt": "2026-06-25T16:34:01.880Z"
+    },
+    {
+      "_id": "4665d274-4364-4d28-8308-b4f753712abf",
+      "read": false,
+      "userId": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "title": "Pack light and carry essentials",
+      "message": "Goa is humid. Pack cotton clothes, swimwear, flip-flops, sunscreen (SPF 50+), and a hat. Don't forget a reusable water bottle and basic first-aid kit (electral powder helpful).",
+      "type": "reminder",
+      "scheduledAt": "2026-06-26T16:34:01.879Z",
+      "createdAt": "2026-06-25T16:34:01.879Z"
+    },
+    {
+      "_id": "b89d8c65-7ed6-4404-ab31-4fb8708b884d",
+      "read": false,
+      "userId": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "title": "Download offline maps and transport apps",
+      "message": "Network can be patchy. Download Google Maps offline for Goa, and install GoaMiles or Ola for reliable taxi bookings. Pre-book a taxi from airport (approx INR 1000-1500 to Calangute).",
+      "type": "reminder",
+      "scheduledAt": "2026-06-28T16:34:01.878Z",
+      "createdAt": "2026-06-25T16:34:01.878Z"
+    },
+    {
+      "_id": "6e714b0e-422a-4223-8d04-9b1adc1ab984",
+      "read": false,
+      "userId": "dc882b77-8db7-4f9c-a543-69b082a30bb6",
+      "title": "Book accommodation in advance",
+      "message": "Calangute gets crowded. Book your hotel or hostel at least 2 weeks ahead to avoid last-minute price surges. Budget INR 3000-5000 per night for decent stays.",
+      "type": "trip",
+      "scheduledAt": "2026-07-09T16:34:01.875Z",
+      "createdAt": "2026-06-25T16:34:01.875Z"
+    },
+    {
       "_id": "d4cd8c1f-13f9-4521-bb32-02d36cf56cbb",
       "read": false,
       "userId": "5a1879df-aaab-4de8-99a0-1666a24cbf57",
