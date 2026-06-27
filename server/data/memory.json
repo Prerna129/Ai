@@ -87,6 +87,86 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-25T19:50:54.751Z",
       "updatedAt": "2026-06-25T19:50:54.751Z"
+    },
+    {
+      "_id": "61f3e93f-9d8a-4bb5-b836-a39c782aba38",
+      "name": "Ayush Raj",
+      "destination": "Himachal Pradesh",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-25T20:02:15.528Z",
+      "updatedAt": "2026-06-25T20:02:15.528Z"
+    },
+    {
+      "_id": "9e4a58a7-a1fa-443a-ab47-6b693c1827d7",
+      "name": "Ayush Raj",
+      "destination": "Ladakh",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-26T09:25:16.281Z",
+      "updatedAt": "2026-06-26T09:25:16.283Z"
+    },
+    {
+      "_id": "6eeaf7d1-f28f-434c-a63c-51eacbb02a7c",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-26T13:48:42.864Z",
+      "updatedAt": "2026-06-26T13:48:42.865Z"
+    },
+    {
+      "_id": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "name": "Ayush Raj",
+      "destination": "Karnataka",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:11:13.317Z",
+      "updatedAt": "2026-06-27T18:11:13.317Z"
+    },
+    {
+      "_id": "f90891a7-1f4a-4089-a340-6e1c50fb462b",
+      "name": "Ayush Raj",
+      "destination": "Karnataka",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:40:55.081Z",
+      "updatedAt": "2026-06-27T18:40:55.083Z"
+    },
+    {
+      "_id": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "name": "Ayush Raj",
+      "destination": "Karnataka",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:41:48.188Z",
+      "updatedAt": "2026-06-27T18:41:48.190Z"
+    },
+    {
+      "_id": "5d9425dc-1035-4c2d-bc75-10631f2f6203",
+      "name": "Ayush Raj",
+      "destination": "Karnataka",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:42:59.451Z",
+      "updatedAt": "2026-06-27T18:42:59.451Z"
+    },
+    {
+      "_id": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:47:44.541Z",
+      "updatedAt": "2026-06-27T18:47:44.543Z"
+    },
+    {
+      "_id": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T18:48:16.071Z",
+      "updatedAt": "2026-06-27T18:48:16.071Z"
+    },
+    {
+      "_id": "2b941b97-30ed-4313-a9a7-0c9abd0e9326",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T19:12:36.065Z",
+      "updatedAt": "2026-06-27T19:12:36.065Z"
     }
   ],
   "journal": [],
@@ -104,6 +184,206 @@
     }
   ],
   "notifications": [
+    {
+      "_id": "7ea29aa4-d2c7-4dbf-8cb5-511c655b9c53",
+      "read": false,
+      "userId": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "title": "Manage Food Expenses Wisely",
+      "message": "Enjoy local Rajasthani cuisine! Street food and local dhabas offer delicious and affordable meals (INR 100-300 per meal). While fine dining is an option, sticking to local eateries will significantly help stay within your INR 50000 budget for food and miscellaneous expenses.",
+      "type": "budget",
+      "scheduledAt": "2026-06-28T18:48:52.787Z",
+      "createdAt": "2026-06-27T18:48:52.787Z"
+    },
+    {
+      "_id": "76ceb448-a7de-4ee5-9ff3-f0569a513072",
+      "read": false,
+      "userId": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "title": "Stay Hydrated and Pack Appropriately",
+      "message": "Rajasthan can be very hot. Carry a reusable water bottle to refill and stay hydrated. Pack light cotton clothing, a hat, sunglasses, and sunscreen. Lightweight scarves are useful for temple visits and sun protection.",
+      "type": "trip",
+      "scheduledAt": "2026-06-30T18:48:52.785Z",
+      "createdAt": "2026-06-27T18:48:52.786Z"
+    },
+    {
+      "_id": "4229c512-3b16-4bc9-aa93-1ef3ec0670d9",
+      "read": false,
+      "userId": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "title": "Factor in Local Sightseeing & Activities",
+      "message": "Many forts and palaces have entry fees (INR 100-500). Factor in costs for camel safaris in Jaisalmer (INR 1000-2000), Ranthambore safaris (INR 2000-3000 per jeep), and local tours. Allocate around INR 1500-2500 per day for these.",
+      "type": "budget",
+      "scheduledAt": "2026-07-04T18:48:52.784Z",
+      "createdAt": "2026-06-27T18:48:52.784Z"
+    },
+    {
+      "_id": "67649db5-a464-45a2-a8b0-a154ac17efe7",
+      "read": false,
+      "userId": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "title": "Plan Transportation Between Cities",
+      "message": "Rajasthan is vast. Consider booking overnight buses or trains between cities like Jodhpur to Jaipur or Udaipur to Jaisalmer to save on daytime travel and accommodation costs. Budget around INR 500-1000 per inter-city journey.",
+      "type": "trip",
+      "scheduledAt": "2026-07-07T18:48:52.783Z",
+      "createdAt": "2026-06-27T18:48:52.783Z"
+    },
+    {
+      "_id": "031b1db0-54dd-4eaa-b0f0-8aaaf1c42b8c",
+      "read": false,
+      "userId": "4af60489-d834-4f4c-a08f-b5b428b30b44",
+      "title": "Book Accommodations in Advance",
+      "message": "For popular destinations like Jaisalmer, Udaipur, and Jaipur, booking your hotels or guesthouses 2-3 weeks in advance can secure better prices and availability, especially during peak season. Aim for budget-friendly options around INR 800-1500 per night.",
+      "type": "budget",
+      "scheduledAt": "2026-07-12T18:48:52.781Z",
+      "createdAt": "2026-06-27T18:48:52.781Z"
+    },
+    {
+      "_id": "22e332e5-3fd1-4cd6-96bd-72eec88aea1c",
+      "read": false,
+      "userId": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "title": "Ranthambore Safari Booking",
+      "message": "If you plan to visit Ranthambore National Park, book your safari (jeep or canter) online well in advance. Safaris are in high demand and booking early is crucial to secure your spot and avoid disappointment.",
+      "type": "trip",
+      "scheduledAt": "2026-07-07T18:47:50.749Z",
+      "createdAt": "2026-06-27T18:47:50.749Z"
+    },
+    {
+      "_id": "6d0dd673-756d-4a09-bc83-fbc5ba959af9",
+      "read": false,
+      "userId": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "title": "Local Cuisine & Hydration",
+      "message": "Be adventurous and try local Rajasthani delicacies like Dal Baati Churma, Gatte ki Sabzi, and Laal Maas. Always drink bottled or filtered water to avoid stomach issues. Carry ORS sachets as a precaution.",
+      "type": "trip",
+      "scheduledAt": "2026-06-30T18:47:50.745Z",
+      "createdAt": "2026-06-27T18:47:50.745Z"
+    },
+    {
+      "_id": "4f9e4eac-dc35-4fd2-912e-29767a0376f3",
+      "read": false,
+      "userId": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "title": "Budget Allocation Check",
+      "message": "Review your INR 50,000 budget. Allocate funds for accommodation (approx. INR 15,000-20,000), inter-city travel (approx. INR 8,000-10,000), local transport, food (INR 10,000-12,000), sightseeing entry fees, and a small buffer for souvenirs or unexpected expenses. This ensures you stay on track.",
+      "type": "budget",
+      "scheduledAt": "2026-07-11T18:47:50.740Z",
+      "createdAt": "2026-06-27T18:47:50.740Z"
+    },
+    {
+      "_id": "0c901468-6418-43e2-b978-c2f64d89c2af",
+      "read": false,
+      "userId": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "title": "Pack for Desert & Hill Climates",
+      "message": "Rajasthan experiences varied climates. Pack light cottons for the desert cities (Jaisalmer, Jodhpur, Bikaner) and warmer layers for cooler evenings and Mount Abu. Don't forget sunscreen, a hat, comfortable walking shoes, and a reusable water bottle.",
+      "type": "trip",
+      "scheduledAt": "2026-07-04T18:47:50.737Z",
+      "createdAt": "2026-06-27T18:47:50.738Z"
+    },
+    {
+      "_id": "a6d8aa98-cc5c-48e0-a7dc-0972b582fb88",
+      "read": false,
+      "userId": "af0e7fa0-93eb-4ebc-bf4a-2ba547b5ac5d",
+      "title": "Book Accommodation & Transport",
+      "message": "Ayush, aim to book your hotels and inter-city transport (trains/buses) for Jaisalmer, Pushkar, Udaipur, Jodhpur, Jaipur, Bikaner, Ranthambore, and Mount Abu at least 2-3 weeks in advance, especially if traveling during peak season. This will help secure better prices and availability within your INR 50,000 budget.",
+      "type": "trip",
+      "scheduledAt": "2026-07-18T18:47:50.732Z",
+      "createdAt": "2026-06-27T18:47:50.733Z"
+    },
+    {
+      "_id": "0a21144f-27c3-4ee6-aed3-1e4a5966588f",
+      "read": false,
+      "userId": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "title": "Stay Hydrated & Safe on Your Journey",
+      "message": "Hampi can get very hot, especially during the day. Drink plenty of water to stay hydrated. Opt for bottled water or carry a water filter bottle. Eat fresh, hot food from reputable places to avoid stomach issues. Carry a basic first-aid kit with essentials like pain relievers, band-aids, and any personal medications. Be mindful of your belongings in crowded areas.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-30T18:42:02.262Z",
+      "createdAt": "2026-06-27T18:42:02.263Z"
+    },
+    {
+      "_id": "6313d7e0-27fb-4f8d-9931-4261b083af8d",
+      "read": false,
+      "userId": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "title": "Pack Smart for Varied Climates",
+      "message": "Karnataka's weather varies significantly. Pack light cotton clothes for Bengaluru, Mysuru, and especially hot Hampi. For Coorg, include a light jacket or shawl as evenings can be cool. Comfortable walking shoes are a must for exploring historical sites in Hampi and walking trails in Coorg. Don't forget sunscreen, a hat, insect repellent, and a reusable water bottle.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-04T18:42:02.259Z",
+      "createdAt": "2026-06-27T18:42:02.259Z"
+    },
+    {
+      "_id": "5ece7c09-e0f8-454a-b9af-d9ed7da1a92e",
+      "read": false,
+      "userId": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "title": "Embrace Local Culture & Etiquette",
+      "message": "Karnataka is culturally rich. Learn a few basic Kannada phrases like 'Namaskara' (hello), 'Dhanyavaadagalu' (thank you). Dress modestly, especially when visiting temples and religious sites in Mysuru and Hampi. Be respectful of local customs. In Coorg, try local Kodava cuisine. Always ask for permission before photographing people.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-04T18:42:02.255Z",
+      "createdAt": "2026-06-27T18:42:02.255Z"
+    },
+    {
+      "_id": "ae980b78-ff86-4b4a-90d0-8d3743491130",
+      "read": false,
+      "userId": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "title": "Efficient Karnataka Itinerary & Transport",
+      "message": "Plan your route efficiently to save time and money. A good flow could be Bengaluru (arrival) → Mysuru (2-3 hrs by bus/train) → Coorg (Madikeri, 3-4 hrs by bus from Mysuru) → Overnight train/bus from Mysuru/Bengaluru to Hospet for Hampi (approx. 8-10 hrs). Book KSRTC buses (Flybus from Bengaluru airport is good) or trains well in advance. For Hampi, rent a scooter or bicycle to explore the ruins.",
+      "type": "trip",
+      "scheduledAt": "2026-07-18T18:42:02.251Z",
+      "createdAt": "2026-06-27T18:42:02.251Z"
+    },
+    {
+      "_id": "b40e6e3a-fa68-4b3f-893c-182bc2990bd9",
+      "read": false,
+      "userId": "326dc8dc-2b88-4643-a8d3-62cfcb2e0d69",
+      "title": "Optimize Your INR 50,000 Karnataka Budget",
+      "message": "Your INR 50,000 budget for Bengaluru, Mysuru, Coorg, and Hampi for a typical 7-10 day trip is quite tight. Prioritize budget stays (hostels, homestays), eat local (thalis, street food), and use public transport (KSRTC buses) or shared cabs for inter-city travel. Factor in entry fees for historical sites and activities like rafting in Coorg. Consider a realistic duration for this budget, perhaps 7-8 days max to cover these spots without rushing too much.",
+      "type": "budget",
+      "scheduledAt": "2026-07-11T18:42:02.246Z",
+      "createdAt": "2026-06-27T18:42:02.247Z"
+    },
+    {
+      "_id": "f77faa83-8e0c-441e-8c85-770a2393bea0",
+      "read": false,
+      "userId": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "title": "Stay Connected & Go Cashless",
+      "message": "Consider getting a local prepaid SIM card upon arrival for easy navigation and communication. Most vendors in Bengaluru accept digital payments (UPI apps like Google Pay, PhonePe, Paytm), so ensure your apps are set up or carry some cash for smaller transactions.",
+      "type": "trip",
+      "scheduledAt": "2026-06-29T18:11:49.875Z",
+      "createdAt": "2026-06-27T18:11:49.875Z"
+    },
+    {
+      "_id": "20a1fbaa-c4d1-4ddc-9f7c-1702b402eb74",
+      "read": false,
+      "userId": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "title": "Local Etiquette & Safety Tips",
+      "message": "When visiting temples or religious sites, dress modestly (shoulders and knees covered). Always ask for permission before taking photos of people. Keep your valuables secure, especially in crowded areas. Be aware of your surroundings, and avoid walking alone in poorly lit areas late at night.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-02T18:11:49.871Z",
+      "createdAt": "2026-06-27T18:11:49.871Z"
+    },
+    {
+      "_id": "e3386c35-bdf0-45dc-aaf2-9d88872bb76d",
+      "read": false,
+      "userId": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "title": "Pack Smart for Bengaluru",
+      "message": "Bengaluru generally has pleasant weather, but evenings can be cooler, and occasional showers are possible. Pack light cotton clothing, a light jacket or shawl for evenings, and a compact umbrella or raincoat. Comfortable walking shoes are a must for exploring.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-07T18:11:49.868Z",
+      "createdAt": "2026-06-27T18:11:49.868Z"
+    },
+    {
+      "_id": "acf64786-f6e9-4ad1-9138-91315b2f7a7e",
+      "read": false,
+      "userId": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "title": "Smart Commute in Bengaluru",
+      "message": "Bengaluru traffic is famous. Utilize ride-sharing apps like Ola and Uber for convenience. For faster travel to key areas, especially during peak hours, consider using the Namma Metro; purchase a smart card for ease of use. Auto-rickshaws are available, but ensure they use the meter or agree on a fare beforehand.",
+      "type": "trip",
+      "scheduledAt": "2026-06-30T18:11:49.864Z",
+      "createdAt": "2026-06-27T18:11:49.864Z"
+    },
+    {
+      "_id": "e143a5e8-9196-4fb2-845c-0365fb6d9574",
+      "read": false,
+      "userId": "7f8bc32b-ed89-4ade-b291-6a74015d5dcf",
+      "title": "Budgeting for Bengaluru",
+      "message": "With a budget of INR 50,000, plan your daily expenses carefully. Bengaluru offers options for all budgets, but dining out and transport can add up quickly. Allocate around INR 2000-3000 daily for food, local travel, and minor attractions. Look for local eateries (darshinis) for authentic and affordable meals.",
+      "type": "budget",
+      "scheduledAt": "2026-07-04T18:11:49.860Z",
+      "createdAt": "2026-06-27T18:11:49.860Z"
+    },
     {
       "_id": "8765c31e-4dfe-4f1d-a5a9-b6d053b40128",
       "read": false,

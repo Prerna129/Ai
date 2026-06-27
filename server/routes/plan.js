@@ -4,7 +4,7 @@ import * as travelAI from '../services/travelAI.js';
 import { numberParam, requireFields } from '../utils/request.js';
 
 const router = Router();
-const PLAN_TIMEOUT_MS = 12000;
+const PLAN_TIMEOUT_MS = 70000;
 
 function withTimeout(promise, timeoutMs) {
   return Promise.race([
@@ -22,13 +22,38 @@ function withTimeout(promise, timeoutMs) {
 router.post('/', async (req, res, next) => {
   try {
     requireFields(req.body, ['name', 'destination', 'totalBudget', 'from']);
-    const { name, destination, totalBudget, from, userId, startDate, endDate } = req.body;
+    const {
+      name,
+      destination,
+      totalBudget,
+      from,
+      userId,
+      startDate,
+      endDate,
+      stayPreferences,
+      foodPreferences,
+      stayBudgetMin,
+      stayBudgetMax,
+      route,
+    } = req.body;
 
     const budget = numberParam(totalBudget, 'totalBudget');
     let plan;
     try {
       plan = await withTimeout(
-        travelAI.planTrip({ name, destination, totalBudget: budget, from, startDate, endDate }),
+        travelAI.planTrip({
+          name,
+          destination,
+          totalBudget: budget,
+          from,
+          startDate,
+          endDate,
+          stayPreferences,
+          foodPreferences,
+          stayBudgetMin,
+          stayBudgetMax,
+          route,
+        }),
         PLAN_TIMEOUT_MS
       );
     } catch (planErr) {
