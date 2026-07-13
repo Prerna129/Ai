@@ -1,0 +1,409 @@
+.explore-page {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 86px);
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem) 0 3rem;
+  color: var(--ink);
+}
+
+.explore-page::before {
+  content: '';
+  position: absolute;
+  inset: -12rem -8rem auto;
+  height: 32rem;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 20% 32%, rgba(255, 139, 47, 0.24), transparent 30%),
+    radial-gradient(circle at 80% 14%, rgba(21, 146, 93, 0.2), transparent 28%),
+    linear-gradient(135deg, #fff8ec 0%, #f7f0ff 48%, #eefbf5 100%);
+}
+
+.explore-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.explore-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+  background-image:
+    linear-gradient(rgba(116, 22, 244, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 22, 244, 0.1) 1px, transparent 1px);
+  background-size: 4.75rem 4.75rem;
+  animation: mapDrift 18s linear infinite;
+}
+
+.route {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border: 2px dashed rgba(116, 22, 244, 0.2);
+  border-radius: 50%;
+  animation: routeSpin 24s linear infinite;
+}
+
+.route-one {
+  top: 7rem;
+  right: -8rem;
+}
+
+.route-two {
+  bottom: 4rem;
+  left: -10rem;
+  width: 34rem;
+  height: 34rem;
+  border-color: rgba(255, 139, 47, 0.22);
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+
+.floating-dot {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--india-green);
+  box-shadow: 0 0 0 0.55rem rgba(21, 146, 93, 0.14);
+  animation: floatPoint 6s ease-in-out infinite;
+}
+
+.dot-one {
+  top: 18%;
+  left: 10%;
+}
+
+.dot-two {
+  top: 48%;
+  right: 12%;
+  background: var(--india-saffron);
+  box-shadow: 0 0 0 0.55rem rgba(255, 139, 47, 0.14);
+  animation-delay: -2s;
+}
+
+.dot-three {
+  bottom: 17%;
+  left: 48%;
+  background: var(--brand);
+  box-shadow: 0 0 0 0.55rem rgba(116, 22, 244, 0.14);
+  animation-delay: -4s;
+}
+
+.explore-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: end;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.76)),
+    url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 24px 60px rgba(34, 24, 56, 0.13);
+}
+
+.explore-kicker {
+  display: inline-flex;
+  width: max-content;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(116, 22, 244, 0.2);
+  border-radius: 999px;
+  color: var(--brand-dark);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.explore-hero h1 {
+  max-width: 11ch;
+  color: var(--ink);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 850;
+  line-height: 0.92;
+}
+
+.explore-hero p {
+  max-width: 42rem;
+  margin-top: 1rem;
+  color: var(--soft-ink);
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  font-weight: 650;
+}
+
+.explore-stats {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.explore-stats article {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 5.2rem;
+  padding: 1rem;
+  border: 1px solid rgba(116, 22, 244, 0.13);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.explore-stats strong {
+  color: var(--brand);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.explore-stats span {
+  color: var(--soft-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.explore-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(16rem, 26rem);
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 14px 30px rgba(22, 18, 33, 0.07);
+  backdrop-filter: blur(14px);
+}
+
+.explore-toolbar label {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.search-wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+.search-wrap span {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  display: block;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+}
+
+.search-wrap span::after {
+  content: '';
+  position: absolute;
+  right: -0.34rem;
+  bottom: -0.22rem;
+  width: 0.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand);
+  transform: rotate(45deg);
+}
+
+.search-wrap input {
+  border: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.region-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  min-height: 9.5rem;
+  overflow: hidden;
+  padding: 1rem;
+  border: 1px solid rgba(223, 219, 229, 0.92);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(22, 18, 33, 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.region-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -44% 36%;
+  height: 8rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 139, 47, 0.18), rgba(21, 146, 93, 0.16));
+  transform: rotate(-7deg);
+}
+
+.region-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(116, 22, 244, 0.32);
+  box-shadow: 0 18px 40px rgba(22, 18, 33, 0.12);
+}
+
+.region-code {
+  width: 4.2rem;
+  height: 4.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: white;
+  background: linear-gradient(135deg, var(--india-saffron), var(--brand));
+  font-size: 1.05rem;
+  font-weight: 950;
+  box-shadow: 0 12px 22px rgba(116, 22, 244, 0.2);
+}
+
+.region-badge {
+  display: inline-flex;
+  margin-bottom: 0.55rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  color: #0d6845;
+  background: #e9f9f1;
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+.region-badge-ut {
+  color: var(--brand-dark);
+  background: var(--brand-wash);
+}
+
+.region-card h3 {
+  position: relative;
+  z-index: 1;
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.region-card p {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.35rem;
+  color: var(--soft-ink);
+  font-size: 0.94rem;
+  font-weight: 650;
+}
+
+.explore-empty {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--soft-ink);
+  background: white;
+  text-align: center;
+  font-weight: 700;
+}
+
+@keyframes mapDrift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 4.75rem 4.75rem, 4.75rem 4.75rem;
+  }
+}
+
+@keyframes routeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatPoint {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0.65rem, -0.95rem, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-backdrop::before,
+  .route,
+  .floating-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .explore-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .explore-stats article {
+    display: grid;
+    justify-items: start;
+  }
+
+  .explore-stats span {
+    text-align: left;
+  }
+
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .explore-page {
+    padding-top: 1rem;
+  }
+
+  .explore-hero,
+  .explore-toolbar {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .explore-stats,
+  .explore-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-stats article {
+    min-height: 4.2rem;
+  }
+
+  .region-card {
+    grid-template-columns: 1fr;
+  }
+}

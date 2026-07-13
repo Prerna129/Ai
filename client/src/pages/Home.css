@@ -63,7 +63,8 @@
 }
 
 .hero-primary,
-.hero-secondary {
+.hero-secondary,
+.hero-agent {
   min-width: min(290px, 90vw);
   min-height: 5.5rem;
   display: inline-flex;
@@ -88,8 +89,28 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+.hero-agent {
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, var(--brand-soft), var(--brand));
+  box-shadow: 0 22px 58px rgba(116, 22, 244, 0.45);
+}
+
+.hero-agent span {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--brand);
+  background: white;
+  font-size: 0.82rem;
+  font-weight: 950;
+}
+
 .hero-primary:hover,
 .hero-secondary:hover,
+.hero-agent:hover,
 .see-all-link:hover,
 .ready-cta:hover,
 .black-cta:hover {
@@ -658,7 +679,8 @@
   }
 
   .hero-primary,
-  .hero-secondary {
+  .hero-secondary,
+  .hero-agent {
     min-height: 4.2rem;
     font-size: 1.05rem;
   }

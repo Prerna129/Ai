@@ -141,6 +141,46 @@ const destinationOptions = [
     })),
 ];
 
+const departureOptions = indianRegions.map(([name]) => name);
+
+function toArrayValue(value, fallback = []) {
+  if (Array.isArray(value)) return value.length ? value : fallback;
+  if (value) return [value];
+  return fallback;
+}
+
+function toggleMultiValue(currentValue, label) {
+  if (label === 'All') return ['All'];
+  const current = toArrayValue(currentValue).filter((item) => item !== 'All');
+  const next = current.includes(label)
+    ? current.filter((item) => item !== label)
+    : [...current, label];
+  return next.length ? next : ['All'];
+}
+
+function displayPreference(value) {
+  const items = toArrayValue(value, ['All']);
+  return items.includes('All') ? 'All' : items.join(', ');
+}
+
+function searchUrl(query) {
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+}
+
+function mapUrl(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function fallbackImage(query) {
+  return `https://source.unsplash.com/900x600/?${encodeURIComponent(query)}`;
+}
+
+function useFallbackImage(event, query) {
+  if (event.currentTarget.dataset.fallbackApplied) return;
+  event.currentTarget.dataset.fallbackApplied = 'true';
+  event.currentTarget.src = fallbackImage(query);
+}
+
 const travellerTypes = [
   {
     key: 'adults',
@@ -192,6 +232,10 @@ const occasions = [
 ];
 const stayTypes = [
   {
+    label: 'All',
+    image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=140&q=80',
+  },
+  {
     label: 'Hotels',
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=140&q=80',
   },
@@ -229,6 +273,10 @@ const paceTypes = [
   },
 ];
 const foodTypes = [
+  {
+    label: 'All',
+    image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=120&q=80',
+  },
   {
     label: 'Non-veg',
     image: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=120&q=80',
@@ -281,7 +329,7 @@ function buildDetailedItinerary({ selectedDestination, destination, route, form,
   const tripPlaces = route.length ? route : selectedDestination.places.slice(0, 4);
   const usableNights = Math.max(nights || tripPlaces.length || 3, 1);
   const maxStay = Number(form.stayBudgetMax || 4500);
-  const minStay = Number(form.stayBudgetMin || Math.max(1200, maxStay - 2500));
+  const minStay = Number(form.stayBudgetMin || Math.max(1500, maxStay - 2500));
   const hotelBaseImages = [
     'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=82',
     'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=900&q=82',
@@ -420,6 +468,93 @@ function buildDetailedItinerary({ selectedDestination, destination, route, form,
   };
 }
 
+function buildPendingItinerary({ destination, route, form, startDate, endDate, totalTravellers }) {
+  return {
+    destination,
+    dates: `${formatShortDate(startDate)} to ${formatShortDate(endDate)}`,
+    travelers: totalTravellers,
+    hotels: [],
+    transport: [],
+    dining: [],
+    places: [],
+    dayPlan: [],
+    budget: {
+      stay: form.stayBudgetMax ? `Up to ${formatInr(form.stayBudgetMax)} per night` : 'Generated after Gemini review',
+      food: 'Generated after Gemini review',
+      local: 'Generated after Gemini review',
+    },
+    routeLabel: route.length ? route.join(' -> ') : destination,
+  };
+}
+
+function buildAiDetailedItinerary(plan, fallback) {
+  const itinerary = plan?.itinerary || {};
+  const stayOptions = [
+    itinerary.stay,
+    ...(itinerary.stayOptions || []),
+    ...(itinerary.stays || []),
+  ].filter(Boolean);
+  const transportOptions = [
+    itinerary.transport,
+    ...(itinerary.transportOptions || []),
+  ].filter(Boolean);
+  const dayPlan = itinerary.dayPlan || itinerary.dailyPlan || itinerary.days || [];
+
+  return {
+    ...fallback,
+    destination: plan.destination || fallback.destination,
+    hotels: stayOptions.map((stay, index) => ({
+      name: stay.name || `Recommended stay ${index + 1}`,
+      type: stay.type || 'Hotel',
+      price: stay.pricePerNight || stay.price_per_night || stay.price || 0,
+      rating: stay.rating || 'Verify',
+      review: stay.review || stay.description || (stay.amenities?.length ? stay.amenities.join(', ') : 'Verify latest reviews and availability before booking.'),
+      area: stay.area || stay.location || fallback.destination,
+      image: stay.photoUrl || stay.image || fallbackImage(`${stay.name || fallback.destination} hotel stay`),
+      link: stay.bookingUrl || stay.websiteUrl || stay.mapUrl || searchUrl(`${stay.name || fallback.destination} hotel booking`),
+    })),
+    transport: transportOptions.map((item, index) => ({
+      mode: item.mode || 'Transport',
+      name: item.name || item.provider || `Transport option ${index + 1}`,
+      timing: [item.departureTime, item.arrivalTime].filter(Boolean).join(' - ') || item.timing || 'Verify live timings',
+      price: item.price || item.fare || 0,
+      duration: item.duration || 'Verify live duration',
+      tip: item.tip || item.provider || 'Check current availability on the official provider before booking.',
+      image: item.photoUrl || fallbackImage(`${item.name || item.provider || item.mode} transport`),
+      link: item.websiteUrl || item.mapUrl || searchUrl(`${item.name || item.provider || item.mode} booking`),
+    })),
+    dining: (itinerary.dining || []).map((food) => ({
+      name: food.name,
+      cuisine: food.cuisine || food.type || 'Food stop',
+      rating: food.rating || 'Verify',
+      mustTry: food.mustTry || food.must_try || food.priceRange || 'Ask locally for the current best dish.',
+      review: food.review || food.reviews?.[0] || food.location || 'Verify current hours before visiting.',
+      image: food.photoUrl || food.image || fallbackImage(`${food.name || fallback.destination} cafe restaurant`),
+      link: food.websiteUrl || food.mapUrl || searchUrl(`${food.name || fallback.destination} cafe restaurant`),
+    })),
+    places: (itinerary.attractions || []).map((place) => ({
+      name: place.name,
+      rating: place.rating || 'Verify',
+      time: place.bestTime || place.duration || 'Verify opening hours',
+      description: place.description || place.famousFor || place.category || 'Recommended by AI based on your trip preferences.',
+      image: place.photoUrl || place.image || fallbackImage(`${place.name || fallback.destination} tourist attraction`),
+      link: place.websiteUrl || place.mapUrl || searchUrl(`${place.name || fallback.destination} attraction`),
+    })),
+    dayPlan: dayPlan.map((day, index) => ({
+      day: day.day || index + 1,
+      title: day.title || `Day ${day.day || index + 1}`,
+      morning: day.morning || day.plan || day.summary || 'Follow the AI recommended route for the day.',
+      afternoon: day.afternoon || day.activities || 'Keep time for lunch and local transfers.',
+      evening: day.evening || day.notes || 'Verify closing times and return transport.',
+    })),
+    budget: {
+      stay: itinerary.budget_split?.stay ? formatInr(itinerary.budget_split.stay) : fallback.budget.stay,
+      food: itinerary.budget_split?.food ? formatInr(itinerary.budget_split.food) : fallback.budget.food,
+      local: itinerary.budget_split?.transport ? formatInr(itinerary.budget_split.transport) : fallback.budget.local,
+    },
+  };
+}
+
 function getMonthDays(monthDate) {
   const year = monthDate.getFullYear();
   const month = monthDate.getMonth();
@@ -458,11 +593,11 @@ export default function Plan() {
     name: trip?.name || '',
     from: trip?.from || '',
     totalBudget: trip?.totalBudget || '',
-    stayBudgetMin: trip?.stayBudgetMin || 2700,
+    stayBudgetMin: trip?.stayBudgetMin || 1500,
     stayBudgetMax: trip?.stayBudgetMax || 15000,
-    stay: trip?.stay || 'Hotels',
+    stay: toArrayValue(trip?.stay, ['All']),
     pace: trip?.pace || 'Balanced',
-    food: trip?.food || 'Veg',
+    food: toArrayValue(trip?.food, ['All']),
   });
   const [features, setFeatures] = useState({
     stays: true,
@@ -494,7 +629,7 @@ export default function Plan() {
     items: destinationOptions.filter((item) => item.region === region),
   }));
   const filteredPlaces = selectedDestination.places.filter((place) => place.toLowerCase().includes(placeSearch.toLowerCase()));
-  const detailedItinerary = useMemo(() => buildDetailedItinerary({
+  const previewItinerary = useMemo(() => buildDetailedItinerary({
     selectedDestination,
     destination,
     route,
@@ -504,6 +639,9 @@ export default function Plan() {
     endDate,
     totalTravellers,
   }), [selectedDestination, destination, route, form, nights, startDate, endDate, totalTravellers]);
+  const detailedItinerary = useMemo(() => (
+    plan ? buildAiDetailedItinerary(plan, previewItinerary) : previewItinerary
+  ), [plan, previewItinerary]);
   const canContinue = [
     totalTravellers > 0,
     Boolean(startDate && endDate),
@@ -576,9 +714,11 @@ export default function Plan() {
       routeNights,
       pace: form.pace,
       stay: form.stay,
+      stayPreferences: toArrayValue(form.stay, ['All']),
       stayBudgetMin: Number(form.stayBudgetMin),
       stayBudgetMax: Number(form.stayBudgetMax),
       food: form.food,
+      foodPreferences: toArrayValue(form.food, ['All']),
       features,
       aiRoute,
     };
@@ -602,13 +742,16 @@ export default function Plan() {
         ...tripData,
         userId,
         destination: route.length ? `${destination}: ${route.join(', ')}` : destination,
+        route,
+        stayPreferences: toArrayValue(form.stay, ['All']),
+        foodPreferences: toArrayValue(form.food, ['All']),
       });
       setPlan(result);
       localStorage.setItem('bharatYatraPlan', JSON.stringify(result));
       setNotice({ type: 'success', text: 'Your full India itinerary is ready.' });
     } catch (err) {
       setTrip(tripData);
-      setNotice({ type: 'success', text: 'Your detailed itinerary is ready. Live AI pricing is unavailable, so this page is using a local budget-safe plan.' });
+      setNotice({ type: 'error', text: err.message || 'Gemini could not generate the itinerary right now. Please try again.' });
     } finally {
       setLoading(false);
     }
@@ -673,14 +816,10 @@ export default function Plan() {
         <section className="route-strip">
           <label>
             <select value={form.from} onChange={(event) => setForm({ ...form, from: event.target.value })}>
-              <option value="">Select departure city *</option>
-              <option>Delhi</option>
-              <option>Mumbai</option>
-              <option>Bengaluru</option>
-              <option>Hyderabad</option>
-              <option>Kolkata</option>
-              <option>Chennai</option>
-              <option>Ahmedabad</option>
+              <option value="">Select departure state / UT *</option>
+              {departureOptions.map((state) => (
+                <option key={state} value={state}>{state}</option>
+              ))}
             </select>
           </label>
           <span>-</span>
@@ -913,10 +1052,10 @@ export default function Plan() {
               <div className="chip-row">
                 {stayTypes.map((item) => (
                   <button
-                    className={form.stay === item.label ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
+                    className={toArrayValue(form.stay, ['All']).includes(item.label) ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
                     type="button"
                     key={item.label}
-                    onClick={() => setForm({ ...form, stay: item.label })}
+                    onClick={() => setForm({ ...form, stay: toggleMultiValue(form.stay, item.label) })}
                   >
                     <img className="preference-icon" src={item.image} alt="" />
                     {item.label}
@@ -935,7 +1074,7 @@ export default function Plan() {
                     <span className="rupee-badge">Rs</span>
                     <input
                       type="range"
-                      min="800"
+                      min="1500"
                       max="25000"
                       step="100"
                       value={form.stayBudgetMin}
@@ -946,7 +1085,7 @@ export default function Plan() {
                     />
                     <input
                       type="range"
-                      min="800"
+                      min="1500"
                       max="25000"
                       step="100"
                       value={form.stayBudgetMax}
@@ -981,10 +1120,10 @@ export default function Plan() {
               <div className="chip-row">
                 {foodTypes.map((item) => (
                   <button
-                    className={form.food === item.label ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
+                    className={toArrayValue(form.food, ['All']).includes(item.label) ? 'choice-chip preference-chip selected' : 'choice-chip preference-chip'}
                     type="button"
                     key={item.label}
-                    onClick={() => setForm({ ...form, food: item.label })}
+                    onClick={() => setForm({ ...form, food: toggleMultiValue(form.food, item.label) })}
                   >
                     <img className="preference-icon" src={item.image} alt="" />
                     {item.label}
@@ -997,14 +1136,32 @@ export default function Plan() {
 
         {page === 5 && (
           <div className="step-view final-page">
+            <div className="final-motion-bg" aria-hidden="true">
+              <span className="motion-route motion-route-one" />
+              <span className="motion-route motion-route-two" />
+              <span className="motion-pin motion-pin-one" />
+              <span className="motion-pin motion-pin-two" />
+              <span className="motion-pin motion-pin-three" />
+            </div>
             <section className="itinerary-arrival">
               <div className="arrival-copy">
                 <span>Your personalised trip is ready</span>
                 <h1>{destination} itinerary</h1>
                 <p>{detailedItinerary.dates} · {totalTravellers} traveller{totalTravellers === 1 ? '' : 's'} · {form.pace} pace</p>
+                <div className="arrival-actions">
+                  <button className="arrival-primary" type="button" onClick={submitPlan} disabled={!canContinue || loading}>
+                    {loading ? 'Generating...' : plan ? 'Refresh plan' : 'Generate plan'}
+                  </button>
+                  <a className="arrival-secondary" href="#day-plan">View day plan</a>
+                </div>
               </div>
+              <aside className="trip-pass">
+                <span>Trip board</span>
+                <strong>{selectedDestination.flag}</strong>
+                <p>{route.length ? route.join(' / ') : destination}</p>
+                <small>{nights || detailedItinerary.dayPlan.length || 1} nights planned</small>
+              </aside>
             </section>
-
             <div className="final-grid">
               <article className="summary-card">
                 <span>Route</span>
@@ -1016,9 +1173,25 @@ export default function Plan() {
               </article>
               <article className="summary-card">
                 <span>Food preference</span>
-                <strong>{form.food}</strong>
+                <strong>{displayPreference(form.food)}</strong>
               </article>
             </div>
+
+            <section className="route-story" aria-label="Personalised route story">
+              <div>
+                <span>Designed around you</span>
+                <h2>Your trip flow</h2>
+                <p>Arrival, stays, food stops and sightseeing are arranged into a simple travel rhythm.</p>
+              </div>
+              <div className="route-story-line">
+                {(route.length ? route : [form.from || 'Start', destination]).slice(0, 5).map((place, index) => (
+                  <article key={`${place}-${index}`}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <strong>{place}</strong>
+                  </article>
+                ))}
+              </div>
+            </section>
 
             <section className="detail-section">
               <div className="section-row-title">
@@ -1028,12 +1201,13 @@ export default function Plan() {
               <div className="detail-card-grid">
                 {detailedItinerary.hotels.map((hotel) => (
                   <article className="media-card" key={hotel.name}>
-                    <img src={hotel.image} alt="" />
+                    <img src={hotel.image} alt="" onError={(event) => useFallbackImage(event, `${hotel.name} hotel stay`)} />
                     <div>
                       <span>{hotel.type} · {hotel.area}</span>
                       <h3>{hotel.name}</h3>
                       <p>{hotel.review}</p>
                       <strong>{formatInr(hotel.price)}/night · ★ {hotel.rating}</strong>
+                      <a className="card-link" href={hotel.link} target="_blank" rel="noreferrer">View stay</a>
                     </div>
                   </article>
                 ))}
@@ -1048,11 +1222,13 @@ export default function Plan() {
               <div className="transport-timeline">
                 {detailedItinerary.transport.map((item) => (
                   <article key={item.name}>
+                    <img src={item.image} alt="" onError={(event) => useFallbackImage(event, `${item.name} transport`)} />
                     <b>{item.mode}</b>
                     <h3>{item.name}</h3>
                     <p>{item.timing} · {item.duration}</p>
                     <strong>{formatInr(item.price)}</strong>
                     <small>{item.tip}</small>
+                    <a className="card-link" href={item.link} target="_blank" rel="noreferrer">Check transport</a>
                   </article>
                 ))}
               </div>
@@ -1061,17 +1237,18 @@ export default function Plan() {
             <section className="detail-section">
               <div className="section-row-title">
                 <h2>Food and cafe picks</h2>
-                <span>{form.food} preference</span>
+                <span>{displayPreference(form.food)} preference</span>
               </div>
               <div className="detail-card-grid">
                 {detailedItinerary.dining.map((food) => (
                   <article className="media-card food-card" key={food.name}>
-                    <img src={food.image} alt="" />
+                    <img src={food.image} alt="" onError={(event) => useFallbackImage(event, `${food.name} cafe food`)} />
                     <div>
                       <span>{food.cuisine} · ★ {food.rating}</span>
                       <h3>{food.name}</h3>
                       <p>{food.review}</p>
                       <strong>Must try: {food.mustTry}</strong>
+                      <a className="card-link" href={food.link} target="_blank" rel="noreferrer">Open cafe</a>
                     </div>
                   </article>
                 ))}
@@ -1086,18 +1263,19 @@ export default function Plan() {
               <div className="places-grid">
                 {detailedItinerary.places.map((place) => (
                   <article key={place.name}>
-                    <img src={place.image} alt="" />
+                    <img src={place.image} alt="" onError={(event) => useFallbackImage(event, `${place.name} attraction`)} />
                     <div>
                       <h3>{place.name}</h3>
                       <span>{place.time} · ★ {place.rating}</span>
                       <p>{place.description}</p>
+                      <a className="card-link" href={place.link} target="_blank" rel="noreferrer">View place</a>
                     </div>
                   </article>
                 ))}
               </div>
             </section>
 
-            <section className="detail-section">
+            <section className="detail-section" id="day-plan">
               <div className="section-row-title">
                 <h2>Day-by-day itinerary</h2>
                 <span>{detailedItinerary.dayPlan.length} days</span>
@@ -1128,7 +1306,7 @@ export default function Plan() {
         )}
       </section>
 
-      <footer className={page === 0 ? 'planner-footer single-action' : 'planner-footer'}>
+      <footer className={page === 0 ? 'planner-footer single-action' : page === 5 ? 'planner-footer final-action-bar' : 'planner-footer'}>
         <button className="back-button" type="button" onClick={goBack}>
           {page === 0 ? 'Back to home' : '< Back'}
         </button>

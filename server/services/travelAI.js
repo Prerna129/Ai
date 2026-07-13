@@ -21,12 +21,60 @@ function tripDays(startDate, endDate) {
   return Number.isFinite(days) && days > 0 ? days : 7;
 }
 
-async function generateFeature(prompt, schema) {
-  let data = await generateJSONDeepSeek(prompt, schema);
-  if (data) return withSource(data, 'deepseek');
+function slugSearch(value) {
+  return encodeURIComponent(String(value || '').replace(/\s+/g, ' ').trim());
+}
 
-  data = await generateJSON(prompt, schema);
+function googleSearchUrl(query) {
+  return `https://www.google.com/search?q=${slugSearch(query)}`;
+}
+
+function googleMapsUrl(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${slugSearch(query)}`;
+}
+
+function imageSearchUrl(query) {
+  return `https://source.unsplash.com/900x600/?${slugSearch(query)}`;
+}
+
+function enrichPlanMedia(plan) {
+  if (!plan?.itinerary) return plan;
+  const destination = plan.destination || '';
+  const itinerary = plan.itinerary;
+
+  const enrich = (item, type) => {
+    if (!item) return item;
+    const name = item.name || item.provider || item.mode || destination;
+    const query = `${name} ${destination} ${type}`;
+    return {
+      ...item,
+      photoUrl: item.photoUrl || item.image || imageSearchUrl(query),
+      websiteUrl: item.websiteUrl || item.officialUrl || item.bookingUrl || googleSearchUrl(query),
+      bookingUrl: item.bookingUrl || item.websiteUrl || googleSearchUrl(`${query} booking`),
+      mapUrl: item.mapUrl || googleMapsUrl(query),
+    };
+  };
+
+  return {
+    ...plan,
+    itinerary: {
+      ...itinerary,
+      transport: enrich(itinerary.transport, 'transport'),
+      transportOptions: (itinerary.transportOptions || []).map((item) => enrich(item, 'transport')),
+      stay: enrich(itinerary.stay, 'hotel stay'),
+      stayOptions: (itinerary.stayOptions || []).map((item) => enrich(item, 'hotel stay')),
+      attractions: (itinerary.attractions || []).map((item) => enrich(item, 'tourist attraction')),
+      dining: (itinerary.dining || []).map((item) => enrich(item, 'cafe restaurant food')),
+    },
+  };
+}
+
+async function generateFeature(prompt, schema) {
+  let data = await generateJSON(prompt, schema);
   if (data) return withSource(data, 'gemini');
+
+  data = await generateJSONDeepSeek(prompt, schema);
+  if (data) return withSource(data, 'deepseek');
 
   if (isOpenRouterConfigured()) {
     data = await generateJSONOpenRouter(prompt, schema);
@@ -99,7 +147,19 @@ export function unavailablePlan({ name, destination, totalBudget, from, startDat
   });
 }
 
-export async function planTrip({ name, destination, totalBudget, from, startDate, endDate }) {
+export async function planTrip({
+  name,
+  destination,
+  totalBudget,
+  from,
+  startDate,
+  endDate,
+  stayPreferences = [],
+  foodPreferences = [],
+  stayBudgetMin = 1500,
+  stayBudgetMax,
+  route = [],
+}) {
   const budget = Number(totalBudget);
   const context = { name, destination, totalBudget: budget, from, startDate, endDate };
 
@@ -115,16 +175,17 @@ export async function planTrip({ name, destination, totalBudget, from, startDate
     endDate,
     summary: 'string',
     itinerary: {
-      transport: { mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string' },
-      transportOptions: [],
-      stay: { type: 'hostel|hotel|homestay', name: 'string', pricePerNight: 0, rating: 0 },
-      stayOptions: [],
-      attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, description: 'string', area: 'string' }],
+      transport: { mode: 'train|bus|flight|cab', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', departureTime: 'string', arrivalTime: 'string', websiteUrl: 'string', mapUrl: 'string', photoUrl: 'string' },
+      transportOptions: [{ mode: 'train|bus|flight|cab', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', departureTime: 'string', arrivalTime: 'string', websiteUrl: 'string', mapUrl: 'string', photoUrl: 'string', tip: 'string' }],
+      stay: { type: 'hostel|hotel|homestay|apartment|resort', name: 'string', pricePerNight: 0, rating: 0, area: 'string', review: 'string', websiteUrl: 'string', bookingUrl: 'string', mapUrl: 'string', photoUrl: 'string' },
+      stayOptions: [{ type: 'hostel|hotel|homestay|apartment|resort', name: 'string', pricePerNight: 0, rating: 0, area: 'string', review: 'string', websiteUrl: 'string', bookingUrl: 'string', mapUrl: 'string', photoUrl: 'string' }],
+      attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, description: 'string', area: 'string', websiteUrl: 'string', mapUrl: 'string', photoUrl: 'string' }],
       weather: { bestMonths: [], avoidMonths: [], avgTempC: { min: 0, max: 0 }, summary: 'string' },
       budget_split: { transport: 0, stay: 0, food: 0, activities: 0, buffer: 0 },
       daily_budget: 0,
-      dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, photoUrl: 'string', reviews: ['string'] }],
+      dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, photoUrl: 'string', websiteUrl: 'string', mapUrl: 'string', reviews: ['string'], location: 'string', mustTry: 'string' }],
       guides: [{ name: 'string', languages: [], rating: 0, pricePerDay: 0, specialty: 'string', verification: 'string' }],
+      dayPlan: [{ day: 1, title: 'string', morning: 'string', afternoon: 'string', evening: 'string', notes: 'string' }],
       trip_tips: ['string'],
     },
   };
@@ -135,10 +196,14 @@ From: ${from}
 Destination: ${destination} (India)
 Trip dates: ${startDate || 'flexible'} to ${endDate || 'flexible'}
 Total budget: INR ${budget}
-Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots, guide-finding guidance without invented phone numbers, and 5 packing/trip tips.`;
+Route/stops: ${route.length ? route.join(', ') : 'Use best route'}
+Stay preferences: ${stayPreferences.length ? stayPreferences.join(', ') : 'All suitable stays'}
+Food preferences: ${foodPreferences.length ? foodPreferences.join(', ') : 'All suitable food'}
+Room budget target: INR ${stayBudgetMin || 1500} to INR ${stayBudgetMax || 'flexible'} per night.
+Include realistic transport options with verification guidance, real stay/cafe/attraction names, clickable official/booking/map links where known, direct photo URLs where known, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots, guide-finding guidance without invented phone numbers, a day-by-day itinerary, and 5 packing/trip tips. Do not invent exact live availability, guaranteed fares, phone numbers, unavailable rooms, or placeholder transport numbers such as XXX/TBD; use provider or route names when exact numbers require live verification.`;
 
   const data = await generateFeature(prompt, schema);
-  if (data?.itinerary) return data;
+  if (data?.itinerary) return enrichPlanMedia(data);
 
   return unavailablePlan(context);
 }

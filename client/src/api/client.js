@@ -47,4 +47,5 @@ export const api = {
   getBudgetAdvice: (body) => request('/budget/advice', { method: 'POST', body: JSON.stringify(body) }),
   getGuides: (destination) => request(`/guides?destination=${encodeURIComponent(destination)}`),
   createPlan: (body) => request('/plan', { method: 'POST', body: JSON.stringify(body) }),
+  askTravelAgent: (body) => request('/travel-agent/ask', { method: 'POST', body: JSON.stringify(body) }),
 };

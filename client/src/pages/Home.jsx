@@ -150,6 +150,14 @@ export default function Home() {
               <span aria-hidden="true">▷</span>
               How it works
             </a>
+            <button
+              type="button"
+              className="hero-agent"
+              onClick={() => window.dispatchEvent(new Event('open-travel-agent'))}
+            >
+              <span aria-hidden="true">AI</span>
+              Ask AI Agent
+            </button>
           </div>
           <div className="hero-trust" aria-label="Planner benefits">
             {trustItems.map((item) => (

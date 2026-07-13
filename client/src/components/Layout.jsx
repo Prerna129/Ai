@@ -1,4 +1,5 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom';
+import TravelAgentWidget from './TravelAgentWidget';
 import './Layout.css';
 
 export default function Layout() {
@@ -26,6 +27,7 @@ export default function Layout() {
       <main className="main">
         <Outlet />
       </main>
+      <TravelAgentWidget />
     </div>
   );
 }

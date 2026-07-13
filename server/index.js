@@ -27,6 +27,7 @@ import journalRouter from './routes/journal.js';
 import budgetRouter from './routes/budget.js';
 import guidesRouter from './routes/guides.js';
 import planRouter from './routes/plan.js';
+import travelAgentRouter from './routes/travelAgent.js';
 
 const __dirname = __root;
 const app = express();
@@ -55,7 +56,7 @@ app.get('/api/health', (_, res) => {
     deepseek: isDeepSeekConfigured(),
     gemini: isGeminiConfigured(),
     openrouter: isOpenRouterConfigured(),
-    ai: isDeepSeekConfigured() ? 'deepseek' : isGeminiConfigured() ? 'gemini' : isOpenRouterConfigured() ? 'openrouter' : 'unavailable',
+    ai: isGeminiConfigured() ? 'gemini' : isDeepSeekConfigured() ? 'deepseek' : isOpenRouterConfigured() ? 'openrouter' : 'unavailable',
   });
 });
 
@@ -74,6 +75,7 @@ app.use('/api/journal', journalRouter);
 app.use('/api/budget', budgetRouter);
 app.use('/api/guides', guidesRouter);
 app.use('/api/plan', planRouter);
+app.use('/api/travel-agent', travelAgentRouter);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
