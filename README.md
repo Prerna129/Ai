@@ -103,3 +103,6 @@ The Python service exposes `/agents/plan` which coordinates specialized agents:
 - Budget Agent
 
 Each agent returns structured suggestions merged into a single itinerary.
+
+
+hi im ayush
