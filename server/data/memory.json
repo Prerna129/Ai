@@ -167,6 +167,54 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-27T19:12:36.065Z",
       "updatedAt": "2026-06-27T19:12:36.065Z"
+    },
+    {
+      "_id": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-27T19:14:42.264Z",
+      "updatedAt": "2026-06-27T19:14:42.266Z"
+    },
+    {
+      "_id": "d560da5d-89c9-486c-b046-660a14249ba3",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-29T16:03:14.235Z",
+      "updatedAt": "2026-06-29T16:03:14.235Z"
+    },
+    {
+      "_id": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-29T16:03:37.804Z",
+      "updatedAt": "2026-06-29T16:03:37.806Z"
+    },
+    {
+      "_id": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-29T16:19:00.476Z",
+      "updatedAt": "2026-06-29T16:19:00.476Z"
+    },
+    {
+      "_id": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-06-29T16:20:51.150Z",
+      "updatedAt": "2026-06-29T16:20:51.150Z"
+    },
+    {
+      "_id": "54edb1a8-519b-4f0d-b53f-26208bfe683c",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-07-04T09:11:49.017Z",
+      "updatedAt": "2026-07-04T09:11:49.018Z"
     }
   ],
   "journal": [],
@@ -184,6 +232,206 @@
     }
   ],
   "notifications": [
+    {
+      "_id": "718c3ff4-c1cd-4e18-bd98-7ddfdf69244e",
+      "read": false,
+      "userId": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "title": "Respect Local Culture & Environment",
+      "message": "While Goa is liberal, it's still India. Dress modestly when visiting temples or local villages. Always dispose of waste properly and respect the tranquility of the beaches, particularly in Palolem. Bargain respectfully at markets.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-30T16:22:03.166Z",
+      "createdAt": "2026-06-29T16:22:03.166Z"
+    },
+    {
+      "_id": "a1e9c0ff-22f2-4707-b2b1-7508fe8bd10b",
+      "read": false,
+      "userId": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "title": "Pack Smart & Stay Safe",
+      "message": "Goa is hot and humid. Pack light cotton clothes, high-SPF sunscreen, insect repellent, and a basic first-aid kit. Stay hydrated with bottled water, avoid tap water, and always keep an eye on your belongings, especially on crowded beaches.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-02T16:22:03.162Z",
+      "createdAt": "2026-06-29T16:22:03.163Z"
+    },
+    {
+      "_id": "e1f33716-fea9-4e43-b33d-5266537e121c",
+      "read": false,
+      "userId": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "title": "Daily Expense Tracking",
+      "message": "With a budget of INR 50,000 (excluding flights), aim for a daily spend of INR 3,000-4,000. Prioritize local eateries, beach shacks, and thalis for meals to save money. Keep a buffer for activities like watersports or excursions to avoid overspending.",
+      "type": "budget",
+      "scheduledAt": "2026-07-06T16:22:03.156Z",
+      "createdAt": "2026-06-29T16:22:03.156Z"
+    },
+    {
+      "_id": "6dda6f58-e112-4811-8e47-9950e09d03be",
+      "read": false,
+      "userId": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "title": "Plan Local Transport",
+      "message": "Renting a scooter (approx. INR 300-500/day plus fuel) is the most economical and flexible way to explore Goa. Taxis can be expensive. Factor in these costs; for longer distances, consider local buses or ride-sharing apps where available.",
+      "type": "budget",
+      "scheduledAt": "2026-07-13T16:22:03.153Z",
+      "createdAt": "2026-06-29T16:22:03.153Z"
+    },
+    {
+      "_id": "906780d3-5aa5-4d7e-b4a3-c677180c491a",
+      "read": false,
+      "userId": "f62e2f96-c0a5-49f0-bbbf-60dd6fcaf52c",
+      "title": "Book Stays in Advance",
+      "message": "Calangute and Palolem are very popular. Secure your accommodation well in advance, especially if traveling during peak season, to get good deals within your INR 50,000 budget. Look for guesthouses or homestays for better value than resorts.",
+      "type": "trip",
+      "scheduledAt": "2026-08-13T16:22:03.148Z",
+      "createdAt": "2026-06-29T16:22:03.148Z"
+    },
+    {
+      "_id": "c71aec3f-03fc-4677-8fdc-f8069c9a42bc",
+      "read": false,
+      "userId": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "title": "Stay Healthy & Hydrated",
+      "message": "Drink plenty of bottled water to stay hydrated in Rajasthan's dry climate. Be cautious with street food; opt for freshly prepared, hot dishes from busy stalls. Carry basic medications for common ailments like headaches or an upset stomach.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-02T16:19:55.804Z",
+      "createdAt": "2026-06-29T16:19:55.804Z"
+    },
+    {
+      "_id": "7c17a2cc-1526-4afd-b056-4bd473e24600",
+      "read": false,
+      "userId": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "title": "Embrace Local Culture & Bargain Smartly",
+      "message": "Rajasthan is rich in culture. Dress modestly, especially when visiting religious sites. Always ask for permission before photographing people. When shopping in local markets, bargaining is expected and part of the experience – do it respectfully and with a smile.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-06T16:19:55.802Z",
+      "createdAt": "2026-06-29T16:19:55.802Z"
+    },
+    {
+      "_id": "d1c669f5-bd8c-4421-9782-53ea5f315c57",
+      "read": false,
+      "userId": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "title": "Optimize Your Rajasthan Travel & Bookings",
+      "message": "For inter-city travel between Jaipur, Udaipur, Jodhpur, and Pushkar, consider booking train or bus tickets in advance, especially if traveling during peak season. Within cities, auto-rickshaws are common; always negotiate fares or use ride-hailing apps like Ola/Uber where available (mainly Jaipur, Jodhpur).",
+      "type": "trip",
+      "scheduledAt": "2026-07-20T16:19:55.799Z",
+      "createdAt": "2026-06-29T16:19:55.799Z"
+    },
+    {
+      "_id": "99212f4f-2395-4ff8-97e7-371b8a94d304",
+      "read": false,
+      "userId": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "title": "Rajasthan Weather & Packing Essentials",
+      "message": "Rajasthan can be very hot and sunny during most of the year. Pack light, breathable cotton clothes, a wide-brimmed hat, sunglasses, and high SPF sunscreen. Comfortable walking shoes are a must for exploring forts and markets. A light shawl or scarf is useful for temple visits and cooler evenings.",
+      "type": "trip",
+      "scheduledAt": "2026-07-13T16:19:55.795Z",
+      "createdAt": "2026-06-29T16:19:55.796Z"
+    },
+    {
+      "_id": "c8140ad4-e9ae-49d4-8a93-c29c55f1c358",
+      "read": false,
+      "userId": "4c26de49-addf-4822-b8d0-18c80baebeac",
+      "title": "Budget Check: INR 50,000 for Rajasthan",
+      "message": "Your INR 50,000 budget for Jaipur, Udaipur, Jodhpur, and Pushkar is feasible for a budget traveler. Prioritize guesthouses/homestays, eat local thalis (approx. INR 100-250), and use public transport (trains/buses between cities, auto-rickshaws within). Factor in entry fees (approx. INR 300-700 per fort/palace for Indians). Avoid excessive souvenir shopping if budget is tight.",
+      "type": "budget",
+      "scheduledAt": "2026-07-06T16:19:55.791Z",
+      "createdAt": "2026-06-29T16:19:55.791Z"
+    },
+    {
+      "_id": "eb9e1a3b-70f9-4a9f-a413-14e373b73328",
+      "read": false,
+      "userId": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "title": "Pre-book Stays & Key Experiences",
+      "message": "To secure good deals within your budget, book your guesthouses or hostels in advance, especially in popular cities like Udaipur and Jaipur. Check for combo tickets for forts and palaces to save on entry fees. Verify opening hours and consider visiting popular sites early in the morning to avoid crowds and the midday heat.",
+      "type": "trip",
+      "scheduledAt": "2026-07-20T16:04:50.510Z",
+      "createdAt": "2026-06-29T16:04:50.510Z"
+    },
+    {
+      "_id": "f4b62e7d-5b49-41ae-8020-df8d8ca50317",
+      "read": false,
+      "userId": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "title": "Stay Healthy & Hydrated",
+      "message": "Rajasthan can get hot and dusty. Drink plenty of bottled water or use a water filter bottle to avoid plastic waste. Be cautious with street food; choose busy stalls with fresh preparations. Carry a basic first-aid kit, including ORS, pain relievers, and band-aids. Use sunscreen, sunglasses, and a hat to protect yourself from the sun.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-02T16:04:50.508Z",
+      "createdAt": "2026-06-29T16:04:50.508Z"
+    },
+    {
+      "_id": "4048804a-4ddb-4790-ba6c-d84d921d8389",
+      "read": false,
+      "userId": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "title": "Embrace Rajasthani Culture & Etiquette",
+      "message": "Rajasthan is rich in culture. Dress modestly, especially when visiting religious sites (shoulders and knees covered). Always remove your shoes before entering temples or homes. Learn a few basic Hindi phrases like 'Namaste' (hello) and 'Dhanyawad' (thank you) – locals appreciate the effort and it enhances your experience.",
+      "type": "reminder",
+      "scheduledAt": "2026-07-04T16:04:50.506Z",
+      "createdAt": "2026-06-29T16:04:50.506Z"
+    },
+    {
+      "_id": "4b654b53-74a0-4b44-8436-f5a0b9340ed3",
+      "read": false,
+      "userId": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "title": "Efficient Inter-city & Local Travel",
+      "message": "For inter-city travel between Jaipur, Udaipur, Jodhpur, and Pushkar, consider booking Sleeper Class trains or state-run RSRTC buses well in advance for cost-effectiveness. Within cities, use ride-sharing apps (Ola/Uber) or negotiate auto-rickshaw fares before starting your journey. Walking is a great way to explore local areas and save money.",
+      "type": "trip",
+      "scheduledAt": "2026-07-13T16:04:50.504Z",
+      "createdAt": "2026-06-29T16:04:50.504Z"
+    },
+    {
+      "_id": "9e8e2dec-56d5-4326-9def-a74fef64f936",
+      "read": false,
+      "userId": "007797fa-90ab-4cb5-bfbc-d53d8d85ad82",
+      "title": "Smart Budgeting for Rajasthan",
+      "message": "Your INR 50,000 budget for Jaipur, Udaipur, Jodhpur, and Pushkar is manageable with smart planning. Aim for a daily average spend of INR 2000-3000 (excluding major inter-city travel costs). Keep a small amount of cash for street vendors and small purchases, but use UPI/cards where possible. Always bargain respectfully at local markets for souvenirs and rickshaw fares.",
+      "type": "budget",
+      "scheduledAt": "2026-07-06T16:04:50.500Z",
+      "createdAt": "2026-06-29T16:04:50.501Z"
+    },
+    {
+      "_id": "f07b981f-fd12-4c47-9a9d-52f29f3f75d2",
+      "read": false,
+      "userId": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "title": "Carry Sufficient Cash and Digital Payment Options",
+      "message": "While many hotels and larger shops accept cards, smaller eateries, local markets (like the Sardar Market), and auto-rickshaws often prefer cash. Ensure you have enough INR in smaller denominations.",
+      "type": "budget",
+      "scheduledAt": "2026-06-28T19:15:02.323Z",
+      "createdAt": "2026-06-27T19:15:02.323Z"
+    },
+    {
+      "_id": "f1d387da-7089-4853-a83f-bdbae924fc3c",
+      "read": false,
+      "userId": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "title": "Pack Appropriately for Rajasthan's Climate",
+      "message": "Jodhpur experiences hot and dry weather. Pack light cotton clothing, a hat or scarf for sun protection, sunglasses, and comfortable walking shoes. Carry a reusable water bottle to stay hydrated and reduce plastic waste.",
+      "type": "reminder",
+      "scheduledAt": "2026-06-29T19:15:02.320Z",
+      "createdAt": "2026-06-27T19:15:02.320Z"
+    },
+    {
+      "_id": "dc9bd717-b8b2-49e7-9192-539d377a00f5",
+      "read": false,
+      "userId": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "title": "Set Daily Budget",
+      "message": "With a total budget of INR 50,000 for Rajasthan (assuming this covers travel to/from Jodhpur and within Rajasthan), allocate roughly INR 5,000-7,000 per day for accommodation, food, local transport, and activities in Jodhpur. This leaves buffer for shopping or unforeseen expenses.",
+      "type": "budget",
+      "scheduledAt": "2026-06-30T19:15:02.317Z",
+      "createdAt": "2026-06-27T19:15:02.317Z"
+    },
+    {
+      "_id": "672e19c8-dbb3-4cf5-9fbe-d632abfba1ba",
+      "read": false,
+      "userId": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "title": "Plan Your Jodhpur Sightseeing",
+      "message": "Prioritize your must-see attractions like Mehrangarh Fort, Jaswant Thada, and Umaid Bhawan Palace. Consider purchasing a composite ticket if available for fort and museum entries. Factor in local transport costs.",
+      "type": "trip",
+      "scheduledAt": "2026-07-04T19:15:02.314Z",
+      "createdAt": "2026-06-27T19:15:02.314Z"
+    },
+    {
+      "_id": "117f83f9-0308-4985-8ae7-9f747e441229",
+      "read": false,
+      "userId": "3d9358f2-d0db-45d7-903d-6c24b0ce2182",
+      "title": "Book Accommodation in Advance",
+      "message": "Jodhpur can get busy, especially during peak tourist season. Book your hotels or guesthouses in advance to secure good prices and availability. Aim for areas like the Old City for proximity to attractions.",
+      "type": "budget",
+      "scheduledAt": "2026-07-12T19:15:02.309Z",
+      "createdAt": "2026-06-27T19:15:02.310Z"
+    },
     {
       "_id": "7ea29aa4-d2c7-4dbf-8cb5-511c655b9c53",
       "read": false,
