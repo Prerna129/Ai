@@ -102,7 +102,9 @@ export function unavailablePlan({ name, destination, totalBudget, from, startDat
 export async function planTrip({ name, destination, totalBudget, from, startDate, endDate }) {
   const budget = Number(totalBudget);
   const context = { name, destination, totalBudget: budget, from, startDate, endDate };
+  const days = tripDays(startDate, endDate);
 
+  // Attempt multi-agent plan first
   const agentPlan = await getAgentPlan(context);
   const normalizedAgentPlan = normalizeAgentPlan(agentPlan, context);
   if (normalizedAgentPlan) return withSource(normalizedAgentPlan, 'ai-service');
@@ -113,29 +115,56 @@ export async function planTrip({ name, destination, totalBudget, from, startDate
     totalBudget: budget,
     startDate,
     endDate,
-    summary: 'string',
+    summary: 'A detailed 3-sentence summary of the trip highlights.',
     itinerary: {
-      transport: { mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string' },
-      transportOptions: [],
-      stay: { type: 'hostel|hotel|homestay', name: 'string', pricePerNight: 0, rating: 0 },
-      stayOptions: [],
-      attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, description: 'string', area: 'string' }],
-      weather: { bestMonths: [], avoidMonths: [], avgTempC: { min: 0, max: 0 }, summary: 'string' },
+      transport: { mode: 'train|bus|flight', name: 'Specific train/bus name', from, to: destination, price: 0, duration: 'e.g. 4h 30m', provider: 'e.g. IndiGo/IRCTC' },
+      transportOptions: [
+        { mode: 'train|bus|flight', name: 'Option name', price: 0, duration: 'string', provider: 'string', tip: 'Why choose this?' }
+      ],
+      stay: { type: 'hostel|hotel|homestay', name: 'Real hotel name', pricePerNight: 0, rating: 4.5, area: 'Specific neighborhood' },
+      stayOptions: [
+        { type: 'hostel|hotel|homestay', name: 'Option name', pricePerNight: 0, rating: 0, area: 'string', amenities: ['wifi', 'AC'] }
+      ],
+      attractions: [
+        { name: 'string', category: 'Culture|Nature|Adventure', rating: 4.8, entryFee: 0, description: 'Detailed description', area: 'Neighborhood' }
+      ],
+      weather: { bestMonths: ['October', 'November'], avoidMonths: ['May'], avgTempC: { min: 15, max: 28 }, summary: 'Detailed seasonal advice' },
       budget_split: { transport: 0, stay: 0, food: 0, activities: 0, buffer: 0 },
       daily_budget: 0,
-      dining: [{ name: 'string', type: 'cafe|restaurant|shopping', cuisine: 'string', rating: 0, photoUrl: 'string', reviews: ['string'] }],
-      guides: [{ name: 'string', languages: [], rating: 0, pricePerDay: 0, specialty: 'string', verification: 'string' }],
-      trip_tips: ['string'],
+      dining: [{ name: 'string', type: 'cafe|restaurant', cuisine: 'string', rating: 4.5, mustTry: 'Dish name', location: 'Area' }],
+      guides: [{ name: 'Company/Service name', languages: ['English', 'Hindi'], rating: 4.5, pricePerDay: 0, specialty: 'History/Food', verification: 'How to verify' }],
+      trip_tips: ['Practical safety/culture tip 1', 'Tip 2', 'Tip 3', 'Tip 4', 'Tip 5'],
     },
   };
 
-  const prompt = `Create a complete ${tripDays(startDate, endDate)}-day India trip plan.
-Traveler: ${name}
-From: ${from}
-Destination: ${destination} (India)
-Trip dates: ${startDate || 'flexible'} to ${endDate || 'flexible'}
-Total budget: INR ${budget}
-Include cheapest transport, affordable stays, top attractions with descriptions and areas, weather advice, budget split, 3 dining spots, guide-finding guidance without invented phone numbers, and 5 packing/trip tips.`;
+  const prompt = `### ROLE
+You are "Bharat Yatra", the world's leading expert on Indian travel. Your goal is to create a 100% dynamic, realistic, and budget-optimized trip plan for ${destination}, India.
+
+### CONSTRAINTS
+1. ONLY INDIA: All locations, transport, and dining must be within India.
+2. CURRENCY: Use Indian Rupees (INR/₹) exclusively. All prices must be realistic for 2024-2025.
+3. BUDGET: The total budget is INR ${budget}. The sum of transport, stay, food (estimate), and activities MUST NOT exceed this.
+4. REALISM: Use real train names (e.g., Shatabdi, Rajdhani), real airlines (e.g., IndiGo, Air India), and real hotel/hostel names.
+5. NO PLACEHOLDERS: Do not use "Hotel X" or "Train Y". Use specific, searchable names.
+
+### TRIP DETAILS
+- Traveler: ${name}
+- Origin: ${from}
+- Destination: ${destination}
+- Duration: ${days} days (from ${startDate || 'flexible'} to ${endDate || 'flexible'})
+- Total Budget: INR ${budget}
+
+### REQUIRED OUTPUT STRUCTURE
+Return a JSON object exactly matching the provided schema. 
+- "itinerary.transport": The best recommended way to get from ${from} to ${destination}.
+- "itinerary.transportOptions": At least 3 different ways to travel (mix of modes).
+- "itinerary.stay": The primary recommended accommodation.
+- "itinerary.stayOptions": At least 3 varied options (Hostels, Boutique Hotels, Homestays).
+- "itinerary.attractions": At least 10 must-visit spots with specific areas and realistic entry fees.
+- "itinerary.dining": 5 real cafes/restaurants with "mustTry" local dishes.
+- "itinerary.guides": 3 real ways/services to find local guides.
+
+Ensure the "summary" is enticing and personalized for ${name}.`;
 
   const data = await generateFeature(prompt, schema);
   if (data?.itinerary) return data;
@@ -148,7 +177,16 @@ export async function searchTransport({ from, to, budget, mode, startDate, endDa
     options: [{ mode: 'train|bus|flight', name: 'string', from: 'string', to: 'string', price: 0, duration: 'string', provider: 'string', departureTime: 'string', arrivalTime: 'string', tip: 'string' }],
   };
   const dateRange = startDate && endDate ? ` between ${startDate} and ${endDate}` : '';
-  const prompt = `List 8 cheapest ways to travel in India from ${from} to ${to}${dateRange}, total budget INR ${budget}. Include trains, buses, and flights when relevant. Show departure and arrival times.${mode ? ` Prefer mode: ${mode}.` : ''}`;
+  const prompt = `### TRANSPORT EXPERT
+Search for at least 8 REAL transport options from ${from} to ${to} in India${dateRange}.
+Total Budget: INR ${budget}
+${mode ? `Preferred Mode: ${mode}` : 'Include a mix of Trains (IRCTC), Buses (RedBus/State RTC), and Flights (IndiGo/Air India).'}
+
+### RULES
+1. REAL NAMES ONLY: Use real train numbers/names (e.g., 12002 Shatabdi), real airline codes, and real bus operators.
+2. REALISTIC PRICING: Match current 2024-2025 Indian travel rates.
+3. TIPS: Include a "tip" for each option explaining why it's good (e.g., "Fastest option", "Best for scenery", "Most budget-friendly").`;
+
   const data = await generateFeature(prompt, schema);
   if (data?.options?.length) {
     const options = mode ? data.options.filter((o) => o.mode === mode) : data.options;
@@ -160,7 +198,15 @@ export async function searchTransport({ from, to, budget, mode, startDate, endDa
 
 export async function searchStays({ destination, budget, type }) {
   const schema = { stays: [{ type: 'hostel|hotel|homestay|airbnb', name: 'string', pricePerNight: 0, rating: 0, area: 'string', amenities: ['string'], photoUrl: 'string' }] };
-  const prompt = `List 10 budget stays in ${destination}, India within INR ${budget} total trip budget.${type ? ` Type: ${type}.` : ''} Include hostels, hotels, homestays, and Airbnbs. Show amenities and photo URLs when available.`;
+  const prompt = `### ACCOMMODATION EXPERT
+Find 10 REAL and high-quality stays in ${destination}, India within a total trip budget of INR ${budget}.
+${type ? `Preferred Type: ${type}` : 'Include a mix of Zostels/Hostels, Boutique Hotels, and Homestays.'}
+
+### RULES
+1. REAL NAMES: Use specific names of hotels/hostels (e.g., "The Hosteller Jaipur", "Umaid Bhawan").
+2. AREAS: Specify the exact area/neighborhood (e.g., "Hawa Mahal area", "Bani Park").
+3. AMENITIES: List at least 4 real amenities for each stay.`;
+
   const data = await generateFeature(prompt, schema);
   if (data?.stays?.length) {
     const stays = type ? data.stays.filter((s) => s.type === type) : data.stays;
@@ -171,8 +217,15 @@ export async function searchStays({ destination, budget, type }) {
 }
 
 export async function getAttractions(destination) {
-  const schema = { attractions: [{ name: 'string', category: 'string', rating: 0, entryFee: 0, bestTime: 'string', duration: 'string', description: 'string', area: 'string', photoUrl: 'string', famousFor: 'string' }] };
-  const prompt = `List 15 famous tourist attractions in ${destination}, India and nearby areas. Include historical sites, natural landmarks, religious places, markets, and cultural spots. Show entry fees, best time to visit, duration, description, area/location, photo URLs when available, and what each place is famous for.`;
+  const schema = { attractions: [{ name: 'string', category: 'Culture|History|Nature|Market', rating: 0, entryFee: 0, bestTime: 'Morning|Evening', duration: '2-3 hours', description: 'string', area: 'string', photoUrl: 'string', famousFor: 'string' }] };
+  const prompt = `### LOCAL TOURISM EXPERT
+Identify the 15 most important tourist attractions in ${destination}, India. 
+
+### RULES
+1. DIVERSITY: Include a mix of historical monuments, spiritual sites, local markets, and hidden gems.
+2. FEES: Provide exact or highly realistic entry fees in INR for Indian tourists.
+3. FAMOUS FOR: Be specific about why it is a "must-visit" (e.g., "Best sunset view", "16th-century architecture").`;
+
   const data = await generateFeature(prompt, schema);
   if (data?.attractions?.length) return withSource({ destination, attractions: data.attractions }, data.source);
 
