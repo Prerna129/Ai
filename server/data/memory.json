@@ -87,6 +87,38 @@
       "totalBudget": 50000,
       "createdAt": "2026-06-25T19:50:54.751Z",
       "updatedAt": "2026-06-25T19:50:54.751Z"
+    },
+    {
+      "_id": "92b6465e-5b33-4ce9-b01e-95c67f3e025a",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-07-18T16:12:03.614Z",
+      "updatedAt": "2026-07-18T16:12:03.614Z"
+    },
+    {
+      "_id": "3f87dd40-39ab-457f-bfa6-04991babc100",
+      "name": "Ayush Raj",
+      "destination": "Rajasthan",
+      "totalBudget": 50000,
+      "createdAt": "2026-07-18T16:12:11.762Z",
+      "updatedAt": "2026-07-18T16:12:11.765Z"
+    },
+    {
+      "_id": "961fa4c9-a21f-42d9-b62d-18d050341a51",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-07-18T16:24:30.156Z",
+      "updatedAt": "2026-07-18T16:24:30.159Z"
+    },
+    {
+      "_id": "396e3460-e72c-404a-9854-ed467f05dbdd",
+      "name": "Ayush Raj",
+      "destination": "Goa",
+      "totalBudget": 50000,
+      "createdAt": "2026-07-18T16:24:42.848Z",
+      "updatedAt": "2026-07-18T16:24:42.848Z"
     }
   ],
   "journal": [],
